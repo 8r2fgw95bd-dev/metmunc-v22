@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>METMUNC 55 · Model UN at Plainview–Old Bethpage</title>
+<meta name="description" content="METMUNC 55, the Model United Nations conference of Plainview–Old Bethpage JFK High School. Saturday, December 20, 8:30 AM to 5:00 PM in Plainview, NY.">
+<meta name="theme-color" content="#0b1633">
+<meta property="og:title" content="METMUNC 55">
+<meta property="og:description" content="Model UN at Plainview–Old Bethpage JFK High School. Saturday, December 20.">
+<meta property="og:image" content="img/metmunc54-14.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="img/metmunc54-14.jpg" imagesrcset="img/sm/metmunc54-14.jpg 1145w, img/metmunc54-14.jpg 2290w" imagesizes="100vw">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+/* METMUNC 55, v2. Editorial: a serif for names and headings, a plain grotesk for facts.
+   Grounds: white paper, cool grey, deep navy. No gold. */
+:root {
+  --paper: #ffffff;
+  --grey: #eef0f3;
+  --grey-2: #e2e6ec;
+  --ink: #0c1530;
+  --ink-2: #49536b;
+  --ink-3: #6f7890;
+  --line: rgba(12, 21, 48, 0.14);
+  --navy: #0f1f45;
+  --navy-deep: #0b1633;
+  --on-navy: #ffffff;
+  --on-navy-2: rgba(255, 255, 255, 0.68);
+  --navy-line: rgba(255, 255, 255, 0.16);
+  --steel: #a9bbdf;           /* the one light accent, on navy only */
+  --focus: #2f62d0;
+
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 84rem;
+  --nav-h: 4.25rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0a1227; --grey: #0f1932; --grey-2: #16223f;
+    --ink: #eef1f8; --ink-2: #aab3c8; --ink-3: #828ca4; --line: rgba(255, 255, 255, 0.13);
+    --focus: #8fb0ff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0a1227; --grey: #0f1932; --grey-2: #16223f;
+  --ink: #eef1f8; --ink-2: #aab3c8; --ink-3: #828ca4; --line: rgba(255, 255, 255, 0.13);
+  --focus: #8fb0ff; color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--paper); color: var(--ink); padding: 0.75rem 1rem; transition: top 150ms var(--ease); }
+.skip:focus { top: 1rem; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Type scale ---------- */
+.h2 { font-size: clamp(2.4rem, 5.6vw, 4.75rem); line-height: 1; letter-spacing: -0.025em; }
+.h2 em, .h1 em { font-style: italic; }
+.lead { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.55; color: var(--ink-2); max-width: 34rem; }
+.label { font: 500 0.8125rem/1.3 var(--sans); letter-spacing: 0.01em; color: var(--ink-3); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --bg: var(--ink); --fg: var(--paper);
+  position: relative; display: inline-flex; align-items: center; gap: 0.6rem;
+  min-height: 3rem; padding: 0 1.35rem; border-radius: 999px; border: 1px solid transparent;
+  background: var(--bg); color: var(--fg); text-decoration: none; cursor: pointer;
+  font: 500 0.95rem/1 var(--sans); letter-spacing: 0.005em; overflow: hidden; isolation: isolate;
+  transition: transform 150ms var(--ease), border-color 200ms var(--ease), color 300ms var(--ease);
+}
+.btn::before {   /* a fill that rises from the foot on hover */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--fill, rgba(255, 255, 255, 0.14));
+  transform: translateY(101%); transition: transform 420ms var(--ease-out);
+}
+.btn svg { width: 1rem; height: 1rem; flex: none; transition: transform 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); }
+  .btn:hover::before { transform: none; }
+  .btn:hover svg { transform: translateX(3px); }
+}
+.btn:active { transform: translateY(1px) scale(0.985); transition-duration: 90ms; }
+.btn-light { --bg: #ffffff; --fg: var(--navy-deep); --fill: #dfe6f3; }
+.btn-line { --bg: transparent; --fg: #ffffff; border-color: rgba(255, 255, 255, 0.45); --fill: rgba(255, 255, 255, 0.12); }
+.btn-line:hover { border-color: #ffffff; }
+.btn-ink { --bg: var(--ink); --fg: var(--paper); --fill: var(--navy); }
+.btn-quiet { --bg: transparent; --fg: var(--ink); border-color: var(--line); --fill: var(--grey); min-height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; }
+.link { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; transition: background-size 350ms var(--ease-out); padding-bottom: 1px; }
+.link:hover { background-size: 100% 1px, 100% 1px; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px); color: #ffffff;
+  transition: transform 500ms var(--ease-out), color 300ms var(--ease);
+}
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  opacity: 0; transition: opacity 300ms var(--ease);
+}
+.nav.solid { color: var(--ink); }
+.nav.solid::before { opacity: 1; }
+.nav.away { transform: translateY(-100%); }
+.nav-in { height: 100%; display: flex; align-items: center; gap: 2rem; }
+.mark { display: inline-flex; align-items: baseline; gap: 0.45rem; text-decoration: none; font-family: var(--serif); font-size: 1.35rem; letter-spacing: -0.01em; line-height: 1; }
+.mark b { font-weight: 500; }
+.mark span { font-family: var(--sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.7; }
+.nav-links { display: flex; gap: 1.6rem; margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
+.nav-links a { position: relative; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 0.5rem 0; opacity: 0.86; transition: opacity 150ms var(--ease); }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.2rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 350ms var(--ease-out); }
+.nav-links a:hover, .nav-links a[aria-current="true"] { opacity: 1; }
+.nav-links a:hover::after, .nav-links a[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+.nav .btn { min-height: 2.5rem; font-size: 0.875rem; padding: 0 1.1rem; }
+.nav .btn-light { transition: transform 150ms var(--ease), background 300ms var(--ease), color 300ms var(--ease); }
+.nav.solid .btn-light { --bg: var(--ink); --fg: var(--paper); --fill: var(--navy); }
+.burger { display: none; margin-left: auto; width: 2.75rem; height: 2.75rem; border: 0; background: none; cursor: pointer; position: relative; z-index: 2; }
+.burger i { position: absolute; left: 0.65rem; right: 0.65rem; height: 1.5px; background: currentColor; transition: transform 450ms var(--ease-out), top 450ms var(--ease-out); }
+.burger i:first-child { top: 1.05rem; } .burger i:last-child { top: 1.6rem; }
+.menu-open .burger i:first-child { top: 1.33rem; transform: rotate(45deg); }
+.menu-open .burger i:last-child { top: 1.33rem; transform: rotate(-45deg); }
+
+.menu {
+  position: fixed; inset: 0; z-index: 45; background: var(--navy-deep); color: #ffffff;
+  padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 1.5rem) var(--gutter) 2rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  clip-path: inset(0 0 100% 0); visibility: hidden;
+  transition: clip-path 650ms var(--ease-out), visibility 0s 650ms;
+}
+.menu-open .menu { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 650ms var(--ease-out), visibility 0s; }
+.menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.menu a.m { display: block; overflow: hidden; text-decoration: none; font-family: var(--serif); font-size: clamp(2.4rem, 11vw, 3.4rem); line-height: 1.15; letter-spacing: -0.02em; }
+.menu a.m span { display: block; transform: translateY(105%); transition: transform 700ms var(--ease-out); }
+.menu-open .menu a.m span { transform: none; }
+.menu li:nth-child(2) a span { transition-delay: 40ms; } .menu li:nth-child(3) a span { transition-delay: 80ms; }
+.menu li:nth-child(4) a span { transition-delay: 120ms; } .menu li:nth-child(5) a span { transition-delay: 160ms; }
+.menu li:nth-child(6) a span { transition-delay: 200ms; }
+.menu a.m { font-size: clamp(2rem, 9vw, 3.4rem); }
+.menu-foot { color: var(--on-navy-2); font-size: 0.9rem; display: grid; gap: 0.25rem; }
+.menu-open { overflow: hidden; }
+.menu-open .nav { color: #ffffff; transform: none; }
+.menu-open .nav::before { opacity: 0; }
+@media (max-width: 900px) {
+  .nav-links, .nav .btn { display: none; }
+  .burger { display: block; }
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100svh; color: #ffffff; background: var(--navy-deep); overflow: hidden; display: flex; isolation: isolate; }
+.hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform-origin: 50% 60%; will-change: transform; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8, 16, 38, 0.55) 0%, rgba(8, 16, 38, 0.15) 28%, rgba(8, 16, 38, 0.35) 55%, rgba(8, 16, 38, 0.94) 100%),
+    linear-gradient(90deg, rgba(8, 16, 38, 0.45), transparent 60%);
+}
+.hero-shade { position: absolute; inset: 0; z-index: -1; background: var(--navy-deep); opacity: 0; pointer-events: none; }
+.hero .wrap { display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(var(--nav-h) + 2rem); padding-bottom: clamp(1.75rem, 4vw, 3.25rem); }
+.hero-school { font-size: 0.95rem; color: rgba(255, 255, 255, 0.82); margin-bottom: clamp(0.75rem, 2vw, 1.25rem); max-width: 30rem; }
+.h1 { font-size: min(12.6vw, 16rem); white-space: nowrap; line-height: 0.86; letter-spacing: -0.045em; margin-left: -0.04em; }
+.h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.18em 0.04em 0.1em; margin: -0.18em -0.04em -0.1em; }
+.h1 .w > span { display: inline-block; }
+.hero-low { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; margin-top: clamp(1.5rem, 3.5vw, 2.75rem); padding-top: clamp(1.25rem, 2.5vw, 1.75rem); border-top: 1px solid rgba(255, 255, 255, 0.28); }
+.hero-lead { font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.5; color: rgba(255, 255, 255, 0.88); max-width: 31rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
+.facts div { padding: 0 1.1rem; border-left: 1px solid rgba(255, 255, 255, 0.22); }
+.facts dt { font-size: 0.8rem; color: rgba(255, 255, 255, 0.62); margin-bottom: 0.35rem; }
+.facts dd { margin: 0; font-family: var(--serif); font-size: clamp(1.2rem, 1.9vw, 1.65rem); line-height: 1.15; letter-spacing: -0.01em; }
+.countdown { font-size: 0.875rem; color: var(--steel); margin-top: 1.25rem; padding-left: 1.1rem; display: flex; align-items: center; gap: 0.55rem; }
+.countdown::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--steel); }
+@media (max-width: 700px) { .h1 { font-size: 16.5vw; white-space: normal; } }
+@media (max-width: 900px) {
+  .hero-low { grid-template-columns: 1fr; }
+  .facts div:first-child { padding-left: 0; border-left: 0; }
+  .countdown { padding-left: 0; }
+}
+@media (max-width: 560px) {
+  .facts { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
+  .facts div:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+  .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* ---------- Sections ---------- */
+.sec { padding-block: clamp(5rem, 11vw, 9.5rem); }
+.sec-grey { background: var(--grey); }
+.sec-navy { background: var(--navy); color: var(--on-navy); }
+.sec-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.sec-top .lead { justify-self: end; }
+@media (max-width: 900px) { .sec-top { grid-template-columns: 1fr; } .sec-top .lead { justify-self: start; } }
+
+/* About: a statement that lights up word by word as it scrolls past */
+.statement { font-family: var(--serif); font-size: clamp(1.9rem, 4.2vw, 3.6rem); line-height: 1.12; letter-spacing: -0.02em; max-width: 62rem; }
+.statement .sw { transition: color 250ms linear; }
+.motion .statement .sw { color: color-mix(in srgb, var(--ink) 20%, var(--paper)); }
+.motion .statement .sw.on { color: var(--ink); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(3.5rem, 8vw, 6.5rem); align-items: start; }
+.about-text { display: grid; gap: 1.1rem; color: var(--ink-2); font-size: 1.05rem; max-width: 34rem; }
+.frame { position: relative; overflow: hidden; background: var(--grey-2); }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.about-photo { aspect-ratio: 3 / 2; }
+.rule-note { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; padding-top: 1.25rem; margin-top: 0.75rem; border-top: 1px solid var(--line); color: var(--ink); }
+.rule-note svg { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; }
+.rule-note p { color: var(--ink-2); }
+.rule-note b { display: block; color: var(--ink); font-weight: 500; }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Before the conference ---------- */
+.prep { background: var(--grey); padding-block: clamp(4rem, 9vw, 7rem); }
+.prep .h2 { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.prep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.75rem, 2vw, 1.25rem); }
+.prep-card { background: var(--paper); border-radius: 1rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); display: grid; gap: 0.9rem; align-content: start; border: 1px solid var(--line); }
+.prep-who { font-size: 0.85rem; font-weight: 500; color: var(--ink-3); }
+.prep-card h3 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -0.02em; }
+.prep-card > p:not(.prep-who):not(.prep-status) { color: var(--ink-2); font-size: 1.05rem; max-width: 34rem; }
+.prep-card b { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.prep-status { font-size: 0.875rem; color: var(--ink-2); display: flex; gap: 0.5rem; align-items: center; }
+.prep-status::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--focus); flex: none; }
+.prep-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+@media (max-width: 860px) { .prep-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .prep-actions .btn { flex: 1 1 100%; justify-content: center; } }
+
+/* ---------- Quick-access bar: follows the page once the hero is behind you ---------- */
+.quick {
+  position: fixed; z-index: 40; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 0.15rem; padding: 0.3rem; border-radius: 999px; max-width: calc(100vw - 1.5rem);
+  background: color-mix(in srgb, var(--navy-deep) 92%, transparent); color: #ffffff;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 14px 40px rgba(6, 12, 28, 0.35);
+  transform: translate(-50%, calc(100% + 2rem)); opacity: 0; visibility: hidden;
+  transition: transform 600ms var(--ease-out), opacity 300ms var(--ease), visibility 0s 600ms;
+}
+.quick.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform 600ms var(--ease-out), opacity 300ms var(--ease), visibility 0s; }
+.menu-open .quick, .lb-open .quick { transform: translate(-50%, calc(100% + 2rem)); opacity: 0; }
+.quick a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.6rem; padding: 0 0.95rem; border-radius: 999px; text-decoration: none; font-size: 0.875rem; font-weight: 500; white-space: nowrap; color: rgba(255, 255, 255, 0.78); transition: color 300ms var(--ease); }
+.quick a:hover { color: #ffffff; }
+.quick a.cur { color: var(--navy-deep); }
+.quick a svg { width: 0.85rem; height: 0.85rem; }
+.quick .q-prog { color: var(--steel); }
+.q-ind { position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0; border-radius: 999px; background: #ffffff; opacity: 0; transition: transform 550ms var(--ease-out), width 550ms var(--ease-out), opacity 250ms var(--ease); }
+.quick.has-cur .q-ind { opacity: 1; }
+@media (max-width: 640px) {
+  .quick { left: 0.75rem; right: 0.75rem; max-width: none; transform: translateY(calc(100% + 2rem)); justify-content: space-between; }
+  .quick.on { transform: none; }
+  .menu-open .quick, .lb-open .quick { transform: translateY(calc(100% + 2rem)); }
+  .quick a { padding: 0 0.55rem; font-size: 0.8rem; min-height: 2.75rem; }
+  .quick .q-photos, .quick .q-prog svg { display: none; }
+}
+@media (max-width: 360px) { .quick a { padding: 0 0.4rem; font-size: 0.75rem; } }
+.toast { bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* ---------- Committees ---------- */
+.filter { position: relative; display: inline-flex; gap: 0.25rem; padding: 0.3rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); margin-bottom: 1.75rem; }
+.filter button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500; color: var(--ink-2); transition: color 300ms var(--ease); }
+.filter button[aria-pressed="true"] { color: var(--paper); }
+.filter-thumb { position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0; border-radius: 999px; background: var(--ink); transition: transform 500ms var(--ease-out), width 500ms var(--ease-out); }
+.com-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.com { border-bottom: 1px solid var(--line); position: relative; }
+.com-row {
+  position: relative; width: 100%; display: grid; grid-template-columns: 3.5rem minmax(0, 1.1fr) minmax(0, 1.3fr) 6.5rem 2.5rem; gap: 1rem; align-items: center;
+  padding: 1.35rem 0; border: 0; background: none; text-align: left; cursor: pointer; isolation: isolate;
+}
+.com-row::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; background: var(--paper); transform: scaleY(0); transform-origin: bottom; transition: transform 500ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .com-row:hover::before { transform: scaleY(1); } }
+.com.open .com-row::before { transform: scaleY(1); }
+.com-no { font-size: 0.85rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.com-name { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.05; letter-spacing: -0.02em; transition: transform 500ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .com-row:hover .com-name { transform: translateX(0.4rem); } }
+.com-full { color: var(--ink-2); font-size: 0.95rem; }
+.com-guides { display: block; font-size: 0.8rem; color: var(--ink-3); margin-top: 0.2rem; }
+.com-block { font-size: 0.8rem; font-weight: 500; color: var(--ink-2); justify-self: start; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+.com-plus { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform 500ms var(--ease-out), background 300ms var(--ease), color 300ms var(--ease); }
+.com-plus svg { width: 0.85rem; height: 0.85rem; }
+.com.open .com-plus { transform: rotate(45deg); background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.com-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 550ms var(--ease-out); }
+.com.open .com-body { grid-template-rows: 1fr; }
+.com-body > div { overflow: hidden; min-height: 0; }
+.topics { list-style: none; margin: 0; padding: 0 0 1.6rem calc(3.5rem + 1rem); display: grid; gap: 0.5rem; max-width: 52rem; }
+.topic { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; background: var(--grey); border-radius: 0.6rem; }
+.topic span { color: var(--ink-2); }
+.com[hidden] { display: none; }
+@media (max-width: 900px) {
+  .com-row { grid-template-columns: 2.25rem minmax(0, 1fr) auto 2.5rem; row-gap: 0.2rem; }
+  .com-full { grid-column: 2 / 3; grid-row: 2; font-size: 0.875rem; }
+  .com-block { grid-column: 3; grid-row: 1; }
+  .com-plus { grid-column: 4; grid-row: 1 / 3; }
+  .topics { padding-left: calc(2.25rem + 1rem); }
+}
+@media (max-width: 480px) { .com-block { display: none; } .com-row { grid-template-columns: 2rem minmax(0, 1fr) 2.5rem; } .com-plus { grid-column: 3; } .topics { padding-left: 0; } }
+
+/* ---------- The day (pinned photo chapters) ---------- */
+.day { position: relative; background: var(--navy-deep); color: #ffffff; }
+.day-intro { padding-block: clamp(5rem, 11vw, 9rem) clamp(2.5rem, 5vw, 4rem); }
+.day-intro .lead { color: var(--on-navy-2); }
+.chapters { position: relative; height: calc(var(--n, 4) * 85svh + 100svh); }
+.chapters-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.ch-photo { position: absolute; inset: 0; overflow: hidden; }
+.ch-photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.ch-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 16, 38, 0.8), rgba(8, 16, 38, 0) 55%); }
+.motion .ch-photo:not(:first-child) { clip-path: inset(100% 0 0 0); }
+.ch-panel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+.ch-panel .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+.ch-texts { position: relative; min-height: 11rem; }
+.ch-text { position: absolute; left: 0; bottom: 0; max-width: 34rem; }
+.ch-text .when { font-size: 0.85rem; color: var(--steel); margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }
+.ch-text h3 { font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+.ch-text p { color: rgba(255, 255, 255, 0.82); font-size: 1.05rem; }
+.motion .ch-text:not(:first-child) { opacity: 0; transform: translateY(1.5rem); }
+.ch-count { font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); display: flex; align-items: center; gap: 0.75rem; font-variant-numeric: tabular-nums; }
+.ch-bar { width: 7rem; height: 2px; background: rgba(255, 255, 255, 0.22); position: relative; overflow: hidden; }
+.ch-bar i { position: absolute; inset: 0; background: #ffffff; transform-origin: left; transform: scaleX(0.25); }
+/* Without motion: the chapters stand side by side */
+html:not(.motion) .chapters { height: auto; }
+html:not(.motion) .chapters-stage { position: static; height: auto; overflow: visible; }
+html:not(.motion) .ch-photos { display: none; }
+html:not(.motion) .ch-panel { position: static; }
+html:not(.motion) .ch-panel .wrap { grid-template-columns: 1fr; padding-bottom: clamp(4rem, 8vw, 7rem); }
+html:not(.motion) .ch-texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2rem; min-height: 0; }
+html:not(.motion) .ch-text { position: static; }
+html:not(.motion) .ch-text::before { content: ""; display: block; aspect-ratio: 3 / 2; margin-bottom: 1.1rem; background: var(--img) center / cover; }
+html:not(.motion) .ch-count { display: none; }
+html:not(.motion) .ch-text h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
+
+/* ---------- Schedule ---------- */
+.sched-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1rem; color: var(--ink-2); }
+.blocks { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
+.block-head h3 { white-space: nowrap; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -0.02em; }
+.block-head p { color: var(--ink-3); font-size: 0.875rem; text-align: right; max-width: 18rem; }
+.slots { list-style: none; margin: 0; padding: 0; }
+.slot { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; align-items: baseline; padding: 1.05rem 0; border-bottom: 1px solid var(--line); position: relative; transition: color 250ms var(--ease); }
+.slot::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; bottom: -1px; background: var(--grey); z-index: -1; opacity: 0; transition: opacity 250ms var(--ease); }
+.slots { position: relative; z-index: 0; }
+.slot.lit::before { opacity: 1; }
+.slot time { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 0.95rem; padding-left: 0.5rem; }
+.slot b { font-weight: 500; font-size: 1.05rem; }
+.slot.session b { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; letter-spacing: -0.01em; }
+@media (max-width: 900px) { .blocks { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .slot { grid-template-columns: 1fr; gap: 0.15rem; } .slot time { padding-left: 0; } }
+
+/* ---------- Photos ---------- */
+.photos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(0.5rem, 1.2vw, 1rem); }
+.ph { grid-column: span 4; aspect-ratio: 3 / 2; border: 0; padding: 0; cursor: zoom-in; display: block; }
+.ph:nth-child(1) { grid-column: span 7; grid-row: span 2; aspect-ratio: auto; }
+.ph:nth-child(2), .ph:nth-child(3) { grid-column: span 5; }
+.ph:nth-child(4), .ph:nth-child(5) { grid-column: span 6; }
+@media (hover: hover) and (pointer: fine) { .ph:hover img, .about-photo:hover img { transform: scale(1.03); } }
+@media (max-width: 700px) {
+  .photos { grid-template-columns: 1fr 1fr; }
+  .ph, .ph:nth-child(n) { grid-column: span 1; grid-row: auto; aspect-ratio: 3 / 2; }
+  .ph:nth-child(1), .ph:nth-child(6) { grid-column: span 2; }
+}
+.lightbox { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: max(1rem, 4vw); visibility: hidden; }
+.lightbox.on { visibility: visible; }
+.lb-bg { position: absolute; inset: 0; background: rgba(6, 12, 28, 0.92); opacity: 0; transition: opacity 450ms var(--ease); }
+.lightbox.on .lb-bg { opacity: 1; }
+.lb-img { position: relative; max-width: min(100%, 72rem); max-height: 86vh; width: auto; height: auto; transform-origin: 0 0; }
+.lb-close { position: absolute; top: max(1rem, env(safe-area-inset-top, 0px)); right: max(1rem, env(safe-area-inset-right, 0px)); z-index: 2; }
+.lb-close.btn { --bg: rgba(255, 255, 255, 0.1); --fg: #ffffff; border-color: rgba(255, 255, 255, 0.3); opacity: 0; transition: opacity 300ms var(--ease), transform 150ms var(--ease); }
+.lightbox.on .lb-close { opacity: 1; }
+.lb-nav { position: absolute; bottom: max(1rem, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; z-index: 2; opacity: 0; transition: opacity 300ms var(--ease); }
+.lightbox.on .lb-nav { opacity: 1; }
+.lb-nav .btn { --bg: rgba(255, 255, 255, 0.1); --fg: #ffffff; border-color: rgba(255, 255, 255, 0.3); }
+
+/* ---------- Delegates ---------- */
+.info { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.info-item { padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 2.5rem) 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.7rem; align-content: start; }
+.info-item:nth-child(even) { padding-left: clamp(1rem, 3vw, 2.5rem); border-left: 1px solid var(--line); }
+.info-item h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.015em; }
+.info-item p { color: var(--ink-2); max-width: 30rem; }
+.info-item .btn { justify-self: start; margin-top: 0.5rem; }
+@media (max-width: 760px) { .info { grid-template-columns: 1fr; } .info-item:nth-child(even) { padding-left: 0; border-left: 0; } }
+
+/* ---------- Contact + footer ---------- */
+.foot { background: var(--navy-deep); color: #ffffff; padding-top: clamp(5rem, 11vw, 9rem); overflow: hidden; }
+.foot .lead { color: var(--on-navy-2); }
+.contacts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--navy-line); }
+.contact { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.15rem 0; border-bottom: 1px solid var(--navy-line); }
+.contact .k { color: var(--on-navy-2); font-size: 0.9rem; }
+.contact .v { font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.9rem); letter-spacing: -0.01em; overflow-wrap: anywhere; line-height: 1.2; }
+.contact .v a { text-decoration: none; }
+.contact .btn { --bg: transparent; --fg: #ffffff; border-color: var(--navy-line); --fill: rgba(255, 255, 255, 0.1); min-height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; }
+@media (max-width: 640px) { .contact { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.15rem; } .contact .k { grid-column: 1 / -1; } }
+.wordmark { font-family: var(--serif); font-size: min(15.6vw, 16rem); line-height: 0.8; letter-spacing: -0.05em; color: rgba(255, 255, 255, 0.95); margin: clamp(4rem, 9vw, 7rem) 0 0 -0.05em; white-space: nowrap; user-select: none; }
+.wordmark span { display: inline-block; }
+.legal { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--navy-line); color: var(--on-navy-2); font-size: 0.875rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 90; transform: translate(-50%, 200%); opacity: 0; padding: 0.75rem 1.15rem; border-radius: 999px; background: #ffffff; color: var(--navy-deep); font-weight: 500; font-size: 0.9rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); transition: transform 500ms var(--ease-out), opacity 300ms var(--ease); pointer-events: none; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* Hero entrance: words wait under their masks until the script lifts them */
+.motion .h1 .w > span { transform: translateY(105%); }
+.motion .hero [data-in] { opacity: 0; transform: translateY(14px); }
+.motion .hero-media img { transform: scale(1.12); }
+.motion.ready .h1 .w > span, .motion.ready .hero [data-in] { opacity: 1; transform: none; transition: transform 1s var(--ease-out), opacity 0.8s var(--ease); }
+.motion.ready .hero-media img { transform: scale(1); transition: transform 1.8s var(--ease-out); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+}
+@media print { .nav, .menu, .lightbox, .toast { display: none; } .chapters { height: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></symbol>
+  <symbol id="out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></symbol>
+  <symbol id="plus" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></symbol>
+  <symbol id="nophone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M3 3l18 18"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top" aria-label="METMUNC 55, back to top"><b>METMUNC</b><span data-conf-number>55</span></a>
+    <ul class="nav-links">
+      <li><a href="#prep">Guides &amp; assignments</a></li>
+      <li><a href="#committees">Committees</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-light" href="#" data-program>Conference program <svg><use href="#out"/></svg></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu">
+  <ul>
+    <li><a class="m" href="#prep"><span>Guides &amp; assignments</span></a></li>
+    <li><a class="m" href="#committees"><span>Committees</span></a></li>
+    <li><a class="m" href="#schedule"><span>Schedule</span></a></li>
+    <li><a class="m" href="#photos"><span>Photos</span></a></li>
+    <li><a class="m" href="#about"><span>About</span></a></li>
+    <li><a class="m" href="#contact"><span>Contact</span></a></li>
+  </ul>
+  <div class="menu-foot">
+    <span data-conf-date>Saturday, December 20</span>
+    <span>pobmetmunc@gmail.com</span>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-media"><img src="img/metmunc54-14.jpg" srcset="img/sm/metmunc54-14.jpg 1145w, img/metmunc54-14.jpg 2290w" sizes="100vw" alt="The auditorium full of delegates at the METMUNC 54 opening ceremony" fetchpriority="high"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="hero-school" data-in>Model United Nations at Plainview–Old Bethpage JFK High School</p>
+    <h1 class="h1" id="hero-h"><span class="w"><span>METMUNC</span></span> <span class="w"><span data-conf-number>55</span></span></h1>
+    <div class="hero-low">
+      <div>
+        <p class="hero-lead" data-in>A one-day conference for high school delegates: eleven committees in two blocks, from the Security Council to the Hunger Games.</p>
+        <div class="hero-actions" data-in>
+          <a class="btn btn-light" href="#prep">Guides &amp; country assignments <svg><use href="#arrow"/></svg></a>
+          <a class="btn btn-line" href="#" data-program>Conference program <svg><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div data-in>
+        <dl class="facts">
+          <div><dt>Date</dt><dd data-conf-date>Saturday, December 20</dd></div>
+          <div><dt>Time</dt><dd data-conf-time>8:30 AM to 5:00 PM</dd></div>
+          <div><dt>Place</dt><dd>Plainview, NY</dd></div>
+        </dl>
+        <p class="countdown" id="countdown" hidden></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Before the conference: the two things delegates and advisors come here for -->
+<section class="prep" id="prep" aria-labelledby="prep-h">
+  <div class="wrap">
+    <h2 class="h2" id="prep-h">Before the conference</h2>
+    <div class="prep-grid">
+      <article class="prep-card">
+        <p class="prep-who">For delegates</p>
+        <h3>Background guides</h3>
+        <p>Each committee's background guides are in the <a class="link" href="#committees">committee list</a>. Open your committee and download the guide for each of its topics. Read them before you write your position paper.</p>
+        <p class="prep-status" id="guide-status"></p>
+        <div class="prep-actions"><a class="btn btn-ink" href="#committees">Find your committee's guide <svg><use href="#arrow"/></svg></a></div>
+      </article>
+      <article class="prep-card">
+        <p class="prep-who">For advisors</p>
+        <h3>Country assignments</h3>
+        <p>After you assign countries to your delegates, email the delegate's name for each country to <b>pobmetmunc@gmail.com</b>. Put your school's name in the subject line. If anything comes up, email the same address.</p>
+        <div class="prep-actions">
+          <a class="btn btn-ink" href="mailto:pobmetmunc@gmail.com?subject=Country%20assignments%20-%20(your%20school)">Email your assignments <svg><use href="#arrow"/></svg></a>
+          <button class="btn btn-quiet" type="button" data-copy="pobmetmunc@gmail.com">Copy email address</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <h2 class="vh" id="about-h">About METMUNC</h2>
+    <p class="statement" data-statement>MetMUNC is the Model UN club of Plainview–Old Bethpage JFK High School. Every December we host a conference that our members plan and run, and this one is our <em>55th</em>.</p>
+    <div class="about-grid">
+      <div class="frame about-photo"><img src="img/metmunc54-11.jpg" srcset="img/sm/metmunc54-11.jpg 1145w, img/metmunc54-11.jpg 2290w" sizes="(max-width: 700px) 100vw, 60vw" alt="A large group of METMUNC 54 delegates and staff posing in a classroom" loading="lazy"></div>
+      <div class="about-text">
+        <p>MetMUNC is the official Model United Nations club at Plainview–Old Bethpage JFK High School. Members research world problems, argue them out in committee and learn to compromise, and most of them make good friends along the way.</p>
+        <p>The club has run its conference for 55 years, with thousands of members and hundreds of committees in that time. We think it is one of the best-run conferences on Long Island, and every year the staff try something new so it isn't a repeat of the last one.</p>
+        <div class="rule-note">
+          <svg><use href="#nophone"/></svg>
+          <div><b>METMUNC is tech-free.</b><p>Laptops and phones stay away during committee sessions, so bring printed research and position papers.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Committees -->
+<section class="sec sec-grey" id="committees" aria-labelledby="com-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="h2" id="com-h">Committees and <em>background guides</em></h2>
+      <p class="lead">Eleven committees in two blocks. Open a committee to see its topics and download its background guides. Questions for your chairs go to <a class="link" href="mailto:pobmetmunc@gmail.com">pobmetmunc@gmail.com</a> and we'll put you in touch.</p>
+    </div>
+    <div class="filter" id="filter" role="group" aria-label="Show committees by block">
+      <span class="filter-thumb" aria-hidden="true"></span>
+      <button type="button" data-filter="all" aria-pressed="true">All eleven</button>
+      <button type="button" data-filter="1" aria-pressed="false">Block 1</button>
+      <button type="button" data-filter="2" aria-pressed="false">Block 2</button>
+    </div>
+    <ul class="com-list" id="com-list"></ul>
+  </div>
+</section>
+
+<!-- The day: photo chapters -->
+<section class="day" id="day" aria-labelledby="day-h">
+  <div class="wrap day-intro">
+    <div class="sec-top" style="margin-bottom:0">
+      <h2 class="h2" id="day-h">How the <em>day runs</em></h2>
+      <p class="lead">What a day at METMUNC looks like, in photos from last year's conference.</p>
+    </div>
+  </div>
+  <div class="chapters" id="chapters" style="--n: 4">
+    <div class="chapters-stage">
+      <div class="ch-photos">
+        <div class="ch-photo"><img src="img/metmunc54-07.jpg" srcset="img/sm/metmunc54-07.jpg 1145w, img/metmunc54-07.jpg 2290w" sizes="100vw" alt="Delegates in suits posing together before committee" loading="lazy"></div>
+        <div class="ch-photo"><img src="img/metmunc54-03.jpg" srcset="img/sm/metmunc54-03.jpg 1145w, img/metmunc54-03.jpg 2290w" sizes="100vw" alt="Delegates raising their placards to vote in committee" loading="lazy"></div>
+        <div class="ch-photo"><img src="img/metmunc54-01.jpg" srcset="img/sm/metmunc54-01.jpg 1145w, img/metmunc54-01.jpg 2290w" sizes="100vw" alt="Delegates smiling at lunch in the cafeteria" loading="lazy"></div>
+        <div class="ch-photo"><img src="img/metmunc54-06.jpg" srcset="img/sm/metmunc54-06.jpg 1145w, img/metmunc54-06.jpg 2290w" sizes="100vw" alt="A delegate speaking at the podium in committee" loading="lazy"></div>
+      </div>
+      <div class="ch-panel">
+        <div class="wrap">
+          <div class="ch-texts">
+            <div class="ch-text" style="--img:url(img/metmunc54-07.jpg)"><p class="when">8:30 AM</p><h3>Registration and opening</h3><p>Delegations check in, then everyone meets in the auditorium for the opening ceremony.</p></div>
+            <div class="ch-text" style="--img:url(img/metmunc54-03.jpg)"><p class="when">9:30 AM</p><h3>Committee session one</h3><p>Delegates give their opening speeches, caucus, and start on working papers.</p></div>
+            <div class="ch-text" style="--img:url(img/metmunc54-01.jpg)"><p class="when">Midday</p><h3>Lunch</h3><p>Lunch is staggered: Block 1 eats at 11:45, Block 2 at 12:30.</p></div>
+            <div class="ch-text" style="--img:url(img/metmunc54-06.jpg)"><p class="when">Afternoon</p><h3>Session two and closing</h3><p>Resolutions go to a vote. The day ends with the closing ceremony at 4:30.</p></div>
+          </div>
+          <div class="ch-count" aria-hidden="true"><span id="ch-no">01</span><span class="ch-bar"><i id="ch-bar"></i></span><span>04</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule -->
+<section class="sec" id="schedule" aria-labelledby="sched-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <h2 class="h2" id="sched-h">Schedule</h2>
+        <p class="sched-meta"><span data-conf-date>Saturday, December 20</span><span data-conf-time>8:30 AM to 5:00 PM</span><span>Plainview–Old Bethpage JFK High School</span></p>
+      </div>
+      <p class="lead">Both blocks open and close together. Their sessions and lunches are staggered, so check which block your committee is in.</p>
+    </div>
+    <div class="blocks" id="blocks"></div>
+  </div>
+</section>
+
+<!-- Photos -->
+<section class="sec sec-grey" id="photos" aria-labelledby="photos-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="h2" id="photos-h">METMUNC 54 <em>in photos</em></h2>
+      <p class="lead">Last December's conference, from the opening ceremony to the committee rooms.</p>
+    </div>
+    <div class="photos" id="photo-grid">
+      <button class="ph frame" type="button"><img src="img/metmunc54-10.jpg" srcset="img/sm/metmunc54-10.jpg 1145w, img/metmunc54-10.jpg 2290w" sizes="(max-width: 700px) 100vw, 60vw" alt="A committee group photo in front of the board" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-13.jpg" srcset="img/sm/metmunc54-13.jpg 1145w, img/metmunc54-13.jpg 2290w" sizes="(max-width: 700px) 100vw, 60vw" alt="Delegates raising placards during a moderated caucus" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-09.jpg" srcset="img/sm/metmunc54-09.jpg 1145w, img/metmunc54-09.jpg 2290w" sizes="(max-width: 700px) 100vw, 60vw" alt="Delegates working on a draft resolution together" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-04.jpg" srcset="img/sm/metmunc54-04.jpg 1145w, img/metmunc54-04.jpg 2290w" sizes="(max-width: 700px) 100vw, 60vw" alt="Delegates listening to a speaker at the front of a committee room" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-12.jpg" srcset="img/sm/metmunc54-12.jpg 1145w, img/metmunc54-12.jpg 2290w" sizes="(max-width: 700px) 100vw, 60vw" alt="A full committee posing for a group photo" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-02.jpg" srcset="img/sm/metmunc54-02.jpg 1145w, img/metmunc54-02.jpg 2290w" sizes="(max-width: 700px) 100vw, 60vw" alt="Delegates holding up placards in a committee room" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-05.jpg" srcset="img/sm/metmunc54-05.jpg 1145w, img/metmunc54-05.jpg 2290w" sizes="(max-width: 700px) 100vw, 60vw" alt="Delegates at a cafeteria table during lunch" loading="lazy"></button>
+      <button class="ph frame" type="button"><img src="img/metmunc54-08.jpg" srcset="img/sm/metmunc54-08.jpg 1145w, img/metmunc54-08.jpg 2290w" sizes="(max-width: 700px) 100vw, 60vw" alt="Delegates presenting at the front of a committee room" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Delegates -->
+<section class="sec" id="delegates" aria-labelledby="del-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="h2" id="del-h">On the day</h2>
+      <p class="lead">Guides and assignments are <a class="link" href="#prep">at the top of the page</a>. This is what to know for December 20 itself.</p>
+    </div>
+    <div class="info">
+      <div class="info-item">
+        <h3>Conference program</h3>
+        <p>The program for the conference role play. For times, see the <a class="link" href="#schedule">schedule</a>.</p>
+        <a class="btn btn-ink" href="#" data-program>Open the program <svg><use href="#out"/></svg></a>
+      </div>
+      <div class="info-item">
+        <h3>Tech-free conference</h3>
+        <p>No laptops or phones during committee sessions. Bring printed research and position papers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Contact + footer -->
+<footer class="foot" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="h2" id="contact-h">Contact</h2>
+      <p class="lead">Email us about registration, country assignments or your committee. You can also write to our faculty advisor.</p>
+    </div>
+    <ul class="contacts">
+      <li class="contact"><span class="k">Email</span><span class="v"><a class="link" href="mailto:pobmetmunc@gmail.com">pobmetmunc@gmail.com</a></span><button class="btn" type="button" data-copy="pobmetmunc@gmail.com">Copy</button></li>
+      <li class="contact"><span class="k">PR email</span><span class="v"><a class="link" href="mailto:pobjfk.pr@gmail.com">pobjfk.pr@gmail.com</a></span><button class="btn" type="button" data-copy="pobjfk.pr@gmail.com">Copy</button></li>
+      <li class="contact"><span class="k">Faculty advisor</span><span class="v"><a class="link" href="mailto:bdecker@pobschools.org">bdecker@pobschools.org</a></span><button class="btn" type="button" data-copy="bdecker@pobschools.org">Copy</button></li>
+      <li class="contact"><span class="k">Instagram</span><span class="v">@pobmetmunc</span><a class="btn" href="https://www.instagram.com/pobmetmunc/" target="_blank" rel="noopener">Open <svg><use href="#out"/></svg></a></li>
+      <li class="contact"><span class="k">Address</span><span class="v">50 Kennedy Dr, Plainview, NY 11803</span><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=50+Kennedy+Dr+Plainview+NY+11803" target="_blank" rel="noopener">Directions <svg><use href="#out"/></svg></a></li>
+    </ul>
+    <p class="wordmark" aria-hidden="true"><span>METMUNC</span></p>
+    <div class="legal">
+      <span>A student-run Model UN conference hosted by Plainview–Old Bethpage JFK High School.</span>
+      <span>Website made by Arnav Thakur</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="quick" id="quick" aria-label="Jump to a section">
+  <span class="q-ind" aria-hidden="true"></span>
+  <a href="#prep" data-q="prep">Guides</a>
+  <a href="#committees" data-q="committees">Committees</a>
+  <a href="#schedule" data-q="schedule">Schedule</a>
+  <a href="#photos" data-q="photos" class="q-photos">Photos</a>
+  <a href="#contact" data-q="contact">Contact</a>
+  <a href="#" data-program class="q-prog">Program <svg><use href="#out"/></svg></a>
+</nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="lb-bg" data-close></div>
+  <img class="lb-img" id="lb-img" alt="">
+  <button class="btn lb-close" type="button" data-close>Close</button>
+  <div class="lb-nav"><button class="btn" type="button" id="lb-prev">Previous</button><button class="btn" type="button" id="lb-next">Next</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+/* ============================================================
+   EDIT THIS SECTION EACH YEAR
+   ============================================================ */
+const CONFERENCE = {
+  number: "55",
+  date: "Saturday, December 20",
+  time: "8:30 AM to 5 PM",
+  start: "2026-12-20T08:30:00-05:00",   // used for the "days to go" line
+  programUrl: "https://pobmetmunc.github.io/site/conference%20program/program.html"
+};
+
+// topics: add each topic as { title: "...", guide: "link" } ("" = guide not posted yet)
+// a committee with no topics yet shows "Topics coming soon"
+// block: 1 or 2 (0 = not assigned yet)
+const COMMITTEES = [
+  { short: "Security Council", name: "UN Security Council", block: 1, topics: [] },
+  { short: "SCOTUS", name: "Supreme Court of the United States", block: 1, topics: [] },
+  { short: "Interpol", name: "International Criminal Police Organization", block: 1, topics: [] },
+  { short: "Historical", name: "Historical Committee: The Russian Revolution", block: 1, topics: [] },
+  { short: "UNICEF", name: "UN Children's Fund", block: 1, topics: [] },
+  { short: "Hunger Games", name: "Specialized Committee", block: 2, topics: [] },
+  { short: "Ad-Hoc", name: "Ad-Hoc Committee of the Secretary-General", block: 2, topics: [] },
+  { short: "SOCHUM", name: "Social, Humanitarian and Cultural Committee", block: 2, topics: [] },
+  { short: "UN Women", name: "UN Entity for Gender Equality", block: 2, topics: [] },
+  { short: "UNEP", name: "UN Environment Programme", block: 2, topics: [] },
+  { short: "UNESCO", name: "UN Educational, Scientific and Cultural Organization", block: 2, topics: [] }
+];
+
+const SCHEDULE = {
+  1: [
+    ["8:30 to 9:00 AM", "Registration"],
+    ["9:00 to 9:30 AM", "Opening Ceremony"],
+    ["9:30 to 11:45 AM", "Committee Session 1", true],
+    ["11:45 AM to 12:30 PM", "Lunch"],
+    ["12:30 to 4:30 PM", "Committee Session 2", true],
+    ["4:30 to 5:00 PM", "Closing Ceremony"] ],
+  2: [
+    ["8:30 to 9:00 AM", "Registration"],
+    ["9:00 to 9:30 AM", "Opening Ceremony"],
+    ["9:30 AM to 12:30 PM", "Committee Session 1", true],
+    ["12:30 to 1:15 PM", "Lunch"],
+    ["1:15 to 4:30 PM", "Committee Session 2", true],
+    ["4:30 to 5:00 PM", "Closing Ceremony"] ]
+};
+/* ============================================================ */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const root = document.documentElement;
+const MOTION = root.classList.contains("motion");
+const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+const SMOOTH = MOTION && hasGsap;
+
+/* ---------- Conference details ---------- */
+$$("[data-conf-number]").forEach(el => el.textContent = CONFERENCE.number);
+$$("[data-conf-date]").forEach(el => el.textContent = CONFERENCE.date);
+$$("[data-conf-time]").forEach(el => el.textContent = CONFERENCE.time);
+$$("[data-program]").forEach(a => {
+  if (CONFERENCE.programUrl) { a.href = CONFERENCE.programUrl; a.target = "_blank"; a.rel = "noopener"; }
+  else a.addEventListener("click", e => { e.preventDefault(); toast("The program will be posted closer to the conference"); });
+});
+(function countdown() {
+  const el = $("#countdown");
+  const start = new Date(CONFERENCE.start), now = new Date();
+  if (isNaN(start)) return;
+  const days = Math.ceil((new Date(start.toDateString()) - new Date(now.toDateString())) / 864e5);
+  if (days < 0) return;
+  el.textContent = days === 0 ? "Today. Registration opens at 8:30 AM." : days === 1 ? "Tomorrow" : days + " days to go";
+  el.hidden = false;
+})();
+
+/* ---------- Committees ---------- */
+const pad = n => String(n).padStart(2, "0");
+$("#com-list").innerHTML = COMMITTEES.map((c, i) => {
+  const n = c.topics.length;
+  const topics = n ? c.topics.map(t => `<li class="topic"><span>${esc(t.title)}</span>${t.guide
+      ? `<a class="btn btn-ink" style="min-height:2.4rem;font-size:0.85rem" href="${esc(t.guide)}" target="_blank" rel="noopener">Background guide <svg><use href="#out"/></svg></a>`
+      : `<span class="label">Guide coming soon</span>`}</li>`).join("")
+    : `<li class="topic"><span>Topics and background guides for ${esc(c.short)} will be posted here. Check back closer to the conference.</span></li>`;
+  return `<li class="com" data-block="${c.block}">
+    <button class="com-row" type="button" aria-expanded="false" aria-controls="com-${i}">
+      <span class="com-no">${pad(i + 1)}</span>
+      <span class="com-name">${esc(c.short)}</span>
+      <span class="com-full">${esc(c.name)}<span class="com-guides">${c.topics.some(t => t.guide) ? "Background guides ready" : "Guides coming soon"}</span></span>
+      <span class="com-block">${c.block ? "Block " + c.block : "Block TBA"}</span>
+      <span class="com-plus" aria-hidden="true"><svg><use href="#plus"/></svg></span>
+    </button>
+    <div class="com-body" id="com-${i}"><div><ul class="topics">${topics}</ul></div></div>
+  </li>`;
+}).join("");
+$("#com-list").addEventListener("click", e => {
+  const b = e.target.closest(".com-row"); if (!b) return;
+  const open = b.parentElement.classList.toggle("open");
+  b.setAttribute("aria-expanded", open);
+  setTimeout(refresh, 600);
+});
+
+// Filter: the thumb slides, the rows that stay glide to their new places (FLIP)
+const filter = $("#filter"), thumb = $(".filter-thumb", filter), fbtns = $$("button", filter);
+function placeThumb() {
+  const b = fbtns.find(x => x.getAttribute("aria-pressed") === "true");
+  thumb.style.width = b.offsetWidth + "px";
+  thumb.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+fbtns.forEach(btn => btn.addEventListener("click", () => {
+  fbtns.forEach(x => x.setAttribute("aria-pressed", x === btn));
+  placeThumb();
+  const f = btn.dataset.filter, rows = $$("#com-list .com");
+  const before = new Map(rows.filter(r => !r.hidden).map(r => [r, r.getBoundingClientRect().top]));
+  rows.forEach(r => r.hidden = f !== "all" && r.dataset.block !== f);
+  if (SMOOTH) rows.filter(r => !r.hidden).forEach((r, i) => {
+    const was = before.get(r);
+    if (was === undefined) gsap.fromTo(r, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.03, ease: "expo.out", clearProps: "transform,opacity" });
+    else { const dy = was - r.getBoundingClientRect().top; if (dy) gsap.fromTo(r, { y: dy }, { y: 0, duration: 0.7, ease: "expo.out", clearProps: "transform" }); }
+  });
+  refresh();
+}));
+placeThumb();
+window.addEventListener("resize", placeThumb);
+if (document.fonts) document.fonts.ready.then(placeThumb);
+
+const posted = COMMITTEES.reduce((k, c) => k + c.topics.filter(t => t.guide).length, 0);
+$("#guide-status").textContent = posted ? posted + " background guides posted so far" : "Guides go up under each committee as soon as they're ready.";
+
+/* ---------- Schedule ---------- */
+$("#blocks").innerHTML = [1, 2].map(n => {
+  const names = COMMITTEES.filter(c => c.block === n).map(c => esc(c.short)).join(", ") || "Committees announced soon";
+  return `<div class="block">
+    <div class="block-head"><h3>Block ${n}</h3><p>${names}</p></div>
+    <ol class="slots">${SCHEDULE[n].map(([t, what, s]) => `<li class="slot${s ? " session" : ""}" data-what="${esc(what)}"><time>${esc(t)}</time><b>${esc(what)}</b></li>`).join("")}</ol>
+  </div>`;
+}).join("");
+// Pointing at an event lights the same event in the other block, so the stagger reads at a glance
+$("#blocks").addEventListener("pointerover", e => {
+  const s = e.target.closest(".slot");
+  $$(".slot.lit").forEach(x => x.classList.remove("lit"));
+  if (s) $$(`.slot[data-what="${CSS.escape(s.dataset.what)}"]`).forEach(x => x.classList.add("lit"));
+});
+$("#blocks").addEventListener("pointerleave", () => $$(".slot.lit").forEach(x => x.classList.remove("lit")));
+
+/* ---------- Menu ---------- */
+const burger = $("#burger");
+function setMenu(open) {
+  root.classList.toggle("menu-open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  if (lenis) open ? lenis.stop() : lenis.start();
+}
+burger.addEventListener("click", () => setMenu(!root.classList.contains("menu-open")));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { setMenu(false); closeLightbox(); } });
+
+/* ---------- Copy + toast ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+$$("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const text = b.dataset.copy;
+  const done = () => { toast("Copied " + text); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); };
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector(".v"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl+C to copy");
+  };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+}));
+
+/* ---------- Lightbox: the photo grows out of its tile ---------- */
+const lb = $("#lightbox"), lbImg = $("#lb-img"), tiles = $$("#photo-grid .ph");
+let lbIndex = -1, lastFocus = null;
+function flipFrom(tile) {
+  if (!SMOOTH) return;
+  const a = tile.getBoundingClientRect(), b = lbImg.getBoundingClientRect();
+  gsap.fromTo(lbImg, { x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height },
+    { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.75, ease: "expo.out" });
+}
+function openLightbox(i) {
+  const img = tiles[i].querySelector("img");
+  lbIndex = i; lastFocus = document.activeElement;
+  lbImg.src = img.src; lbImg.alt = img.alt;
+  lb.classList.add("on"); root.classList.add("lb-open"); if (lenis) lenis.stop();
+  const go = () => { flipFrom(tiles[i]); $(".lb-close").focus({ preventScroll: true }); };
+  lbImg.complete ? go() : lbImg.addEventListener("load", go, { once: true });
+}
+function closeLightbox() {
+  if (!lb.classList.contains("on")) return;
+  const tile = tiles[lbIndex];
+  const finish = () => { lb.classList.remove("on"); root.classList.remove("lb-open"); if (lenis) lenis.start(); gsap && gsap.set(lbImg, { clearProps: "all" }); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
+  if (SMOOTH && tile) {
+    const a = tile.getBoundingClientRect(), b = lbImg.getBoundingClientRect();
+    $(".lb-bg").style.opacity = 0;
+    gsap.to(lbImg, { x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height, duration: 0.55, ease: "expo.inOut",
+      onComplete: () => { $(".lb-bg").style.opacity = ""; finish(); } });
+  } else finish();
+}
+function stepLightbox(d) {
+  lbIndex = (lbIndex + d + tiles.length) % tiles.length;
+  const img = tiles[lbIndex].querySelector("img");
+  if (SMOOTH) gsap.fromTo(lbImg, { opacity: 0.2, x: d * 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" });
+  lbImg.src = img.src; lbImg.alt = img.alt;
+}
+tiles.forEach((t, i) => { t.setAttribute("aria-label", "Open photo: " + t.querySelector("img").alt); t.addEventListener("click", () => openLightbox(i)); });
+$$("[data-close]", lb).forEach(el => el.addEventListener("click", closeLightbox));
+$("#lb-prev").addEventListener("click", () => stepLightbox(-1));
+$("#lb-next").addEventListener("click", () => stepLightbox(1));
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "ArrowRight") stepLightbox(1);
+  if (e.key === "ArrowLeft") stepLightbox(-1);
+});
+
+/* ---------- Quick-access bar ---------- */
+const quick = $("#quick"), qInd = $(".q-ind", quick);
+const QUICK_OF = { prep: "prep", about: "prep", committees: "committees", day: "schedule", schedule: "schedule", photos: "photos", delegates: "photos", contact: "contact" };
+let qCur = null;
+function placeQuick() {
+  const a = qCur && quick.querySelector(`[data-q="${qCur}"]`);
+  const shown = a && a.offsetParent !== null;
+  quick.classList.toggle("has-cur", !!shown);
+  quick.querySelectorAll("a").forEach(x => x.classList.toggle("cur", x === a && shown));
+  if (shown) { qInd.style.width = a.offsetWidth + "px"; qInd.style.transform = `translateX(${a.offsetLeft}px)`; }
+}
+function setQuick(id) { if (id === qCur) return; qCur = id; placeQuick(); }
+window.addEventListener("resize", placeQuick);
+
+/* ---------- Nav: clear over the hero, solid after it, tucks away while you read ---------- */
+const nav = $("#nav"), hero = $(".hero");
+let lastY = 0;
+function onScroll(y) {
+  const past = y > hero.offsetHeight - nav.offsetHeight;
+  nav.classList.toggle("solid", past);
+  quick.classList.toggle("on", y > hero.offsetHeight * 0.6);
+  nav.classList.toggle("away", MOTION && past && y > lastY + 2 && y > hero.offsetHeight + 200);
+  if (y < lastY - 2) nav.classList.remove("away");
+  lastY = y;
+}
+// Current section in the nav
+const navLinks = $$(".nav-links a");
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  navLinks.forEach(a => a.getAttribute("href") === "#" + en.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  setQuick(QUICK_OF[en.target.id] || null);
+}), { rootMargin: "-45% 0px -50% 0px" });
+["prep", "about", "committees", "day", "schedule", "photos", "delegates", "contact"].forEach(id => io.observe(document.getElementById(id)));
+
+/* ---------- Smooth scroll + motion ---------- */
+let lenis = null;
+function refresh() { if (SMOOTH) ScrollTrigger.refresh(); }
+
+if (SMOOTH) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (typeof Lenis !== "undefined") {
+    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on("scroll", e => { ScrollTrigger.update(); onScroll(e.scroll); });
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  } else window.addEventListener("scroll", () => onScroll(scrollY), { passive: true });
+
+  // Hero entrance: the photo settles, the name rises, then the rest
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$(".h1 .w > span").forEach((s, i) => s.style.transitionDelay = (0.15 + i * 0.09) + "s");
+    $$(".hero [data-in]").forEach((s, i) => s.style.transitionDelay = (0.45 + i * 0.07) + "s");
+    root.classList.add("ready");
+  }));
+
+  // Leaving the hero: the photo eases in closer and darkens
+  gsap.to(".hero-media img", { scale: 1.08, yPercent: 6, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".hero-shade", { opacity: 0.55, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+
+  // About: the statement lights up word by word
+  const st = $("[data-statement]");
+  (function split(node) {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) return f.append(p);
+          const s = document.createElement("span"); s.className = "sw"; s.textContent = p; f.append(s);
+        });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1) split(n);
+    });
+  })(st);
+  const words = $$(".sw", st);
+  ScrollTrigger.create({ trigger: st, start: "top 80%", end: "bottom 45%", scrub: true,
+    onUpdate: s => { const k = Math.round(s.progress * words.length); words.forEach((w, i) => w.classList.toggle("on", i < k)); } });
+
+  // The day: each photograph is uncovered from its foot over the last; the panel follows
+  const photos = $$(".ch-photo"), texts = $$(".ch-text"), n = photos.length;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: "#chapters", start: "top top", end: "bottom bottom", scrub: 0.6 } });
+  photos.forEach((p, i) => {
+    if (i === 0) { tl.fromTo(p.querySelector("img"), { scale: 1.1 }, { scale: 1, ease: "none", duration: 1 }, 0); return; }
+    const at = i;
+    tl.fromTo(p, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 0.7 }, at - 0.35)
+      .fromTo(p.querySelector("img"), { scale: 1.18 }, { scale: 1, ease: "none", duration: 1 }, at - 0.35)
+      .to(photos[i - 1].querySelector("img"), { scale: 0.94, ease: "power1.in", duration: 0.7 }, at - 0.35)
+      .to(texts[i - 1], { opacity: 0, y: -24, ease: "power2.in", duration: 0.3 }, at - 0.35)
+      .fromTo(texts[i], { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.35 }, at - 0.05);
+  });
+  tl.to({}, { duration: 0.4 });
+  ScrollTrigger.create({ trigger: "#chapters", start: "top top", end: "bottom bottom",
+    onUpdate: s => {
+      const k = Math.min(n - 1, Math.floor(s.progress * n * 0.999 + 0.0001));
+      $("#ch-no").textContent = pad(k + 1);
+      gsap.set("#ch-bar", { scaleX: (k + 1) / n });
+    } });
+
+  // Footer: the wordmark rises into place as the page ends
+  gsap.fromTo(".wordmark span", { yPercent: 40 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".wordmark", start: "top bottom", end: "bottom bottom", scrub: true } });
+
+  // Anchor links glide instead of jumping
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute("href"); if (id === "#") return;
+    const target = id === "#top" ? 0 : document.querySelector(id); if (target === null) return;
+    e.preventDefault();
+    const wasOpen = root.classList.contains("menu-open");
+    setMenu(false);
+    if (lenis) lenis.scrollTo(target, { offset: 0, duration: wasOpen ? 1.4 : 1.25 });
+    history.pushState(null, "", id === "#top" ? location.pathname : id);
+  });
+
+  window.addEventListener("load", refresh);
+  if (document.fonts) document.fonts.ready.then(refresh);
+  if (location.hash && document.querySelector(location.hash)) setTimeout(() => lenis && lenis.scrollTo(location.hash, { immediate: true }), 50);
+} else {
+  window.addEventListener("scroll", () => onScroll(scrollY), { passive: true });
+  document.addEventListener("click", e => { if (e.target.closest(".menu a")) setMenu(false); });
+}
+onScroll(scrollY);
+</script>
+</body>
+</html>
