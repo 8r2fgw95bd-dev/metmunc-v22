@@ -181,7 +181,7 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; text-wrap: 
 .hero-shade { position: absolute; inset: 0; z-index: -1; background: var(--navy-deep); opacity: 0; pointer-events: none; }
 .hero .wrap { display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(var(--nav-h) + 2rem); padding-bottom: clamp(1.75rem, 4vw, 3.25rem); }
 .hero-school { font-size: 0.95rem; color: rgba(255, 255, 255, 0.82); margin-bottom: clamp(0.75rem, 2vw, 1.25rem); max-width: 30rem; }
-.h1 { font-size: min(12.6vw, 16rem); white-space: nowrap; line-height: 0.86; letter-spacing: -0.045em; margin-left: -0.04em; }
+.h1 { font-size: min(11.6vw, 10.25rem); white-space: nowrap; line-height: 0.86; letter-spacing: -0.045em; margin-left: -0.04em; }
 .h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.18em 0.04em 0.1em; margin: -0.18em -0.04em -0.1em; }
 .h1 .w > span { display: inline-block; }
 .hero-low { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; margin-top: clamp(1.5rem, 3.5vw, 2.75rem); padding-top: clamp(1.25rem, 2.5vw, 1.75rem); border-top: 1px solid rgba(255, 255, 255, 0.28); }
@@ -194,6 +194,18 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; text-wrap: 
 .countdown { font-size: 0.875rem; color: var(--steel); margin-top: 1.25rem; padding-left: 1.1rem; display: flex; align-items: center; gap: 0.55rem; }
 .countdown::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--steel); }
 @media (max-width: 700px) { .h1 { font-size: 16.5vw; white-space: normal; } }
+/* Centred hero */
+.hero .wrap { align-items: center; text-align: center; }
+.hero-school { margin-inline: auto; max-width: none; }
+.h1 { margin-left: 0; }
+.hero-low { grid-template-columns: 1fr !important; justify-items: center; width: 100%; gap: clamp(1.5rem, 3vw, 2rem); }
+.hero-lead { margin-inline: auto; max-width: 36rem; }
+.hero-actions { justify-content: center; }
+.facts { width: min(100%, 40rem); margin-inline: auto; }
+.facts div { text-align: left; }
+.facts div:first-child { padding-left: 0; border-left: 0; }
+.countdown { justify-content: center; padding-left: 0; }
+@media (max-width: 560px) { .facts div { text-align: center; border-left: 0; padding-inline: 0.5rem; } }
 @media (max-width: 900px) {
   .hero-low { grid-template-columns: 1fr; }
   .facts div:first-child { padding-left: 0; border-left: 0; }
