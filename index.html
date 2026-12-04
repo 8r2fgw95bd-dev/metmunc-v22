@@ -302,6 +302,14 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; text-wrap: 
 .topics { list-style: none; margin: 0; padding: 0 0 1.6rem calc(3.5rem + 1rem); display: grid; gap: 0.5rem; max-width: 52rem; }
 .topic { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; background: var(--grey); border-radius: 0.6rem; }
 .topic span { color: var(--ink-2); }
+.topic-link { text-decoration: none; color: var(--ink); transition: background 250ms var(--ease); }
+.topic-link .topic-title { color: var(--ink); font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--line); transition: text-decoration-color 250ms var(--ease); }
+.topic-link .topic-go { flex: none; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 500; color: var(--ink-2); }
+.topic-link .topic-go svg { width: 0.85rem; height: 0.85rem; transition: transform 300ms var(--ease-out); }
+.topic-link:hover { background: var(--grey-2); }
+.topic-link:hover .topic-title { text-decoration-color: currentColor; }
+.topic-link:hover .topic-go svg { transform: translate(2px, -2px); }
+@media (max-width: 480px) { .topic-link { flex-direction: column; align-items: flex-start; gap: 0.35rem; } }
 .com[hidden] { display: none; }
 @media (max-width: 900px) {
   .com-row { grid-template-columns: 2.25rem minmax(0, 1fr) auto 2.5rem; row-gap: 0.2rem; }
@@ -707,17 +715,17 @@ const CONFERENCE = {
 // a committee with no topics yet shows "Topics coming soon"
 // block: 1 or 2 (0 = not assigned yet)
 const COMMITTEES = [
-  { short: "Security Council", name: "UN Security Council", block: 1, topics: [] },
-  { short: "SCOTUS", name: "Supreme Court of the United States", block: 1, topics: [] },
-  { short: "Interpol", name: "International Criminal Police Organization", block: 1, topics: [] },
-  { short: "Historical", name: "Historical Committee: The Russian Revolution", block: 1, topics: [] },
-  { short: "UNICEF", name: "UN Children's Fund", block: 1, topics: [] },
-  { short: "Hunger Games", name: "Specialized Committee", block: 2, topics: [] },
+  { short: "Security Council", name: "UN Security Council", block: 1, topics: [{ title: "Grey Zone Warfare in the South China Sea", guide: "https://docs.google.com/document/d/e/2PACX-1vQySlQTpbyb3eVAMaqiG_6gXH28iEtnwfvK86K3bvZ1q11hvqgbrrsf1SMBNEb2iHg2wDTje4Yh8Yfy/pub" }] },
+  { short: "SCOTUS", name: "Supreme Court of the United States", block: 1, topics: [{ title: "Facial Recognition and 4th Amendment Rights", guide: "https://docs.google.com/document/d/e/2PACX-1vTRQ0NiktggNfKke_jVwqvfNudJ0MoBghHdHjmGceBME2VS5hTcDZu7Ilh37GqHK9BxgU2ffrGFpnLO/pub" }, { title: "Executive Authority Over Immigration and National Security", guide: "https://docs.google.com/document/d/e/2PACX-1vS3tDaWUJy76Huc70fBn3At3UbJDk2TudssbJuoRkzSyoBtdjOKWav5_RMyeJbg1J3Z5lhETAqKYZci/pub" }] },
+  { short: "Interpol", name: "International Criminal Police Organization", block: 1, topics: [{ title: "Identity Fraud Through AI", guide: "https://docs.google.com/document/d/e/2PACX-1vRVqngqw9yPqTWmLDDfFaZpu7Fi9_D58Vnwatp-6oz75KqTVFlpOpq80rFYz8ptA746uDCOK4aMcdvo/pub" }] },
+  { short: "Historical", name: "Historical Committee: The Russian Revolution", block: 1, topics: [{ title: "Road to the Russian Revolution", guide: "https://docs.google.com/document/d/e/2PACX-1vTd0agJ-ZKBUDoQdW9Qu2inACqFatkP60lp2GfRWoAX_O5Nq1qprVA64XeqyBRviykbDLuoE5wlpE1m/pub" }] },
+  { short: "UNICEF", name: "UN Children's Fund", block: 1, topics: [{ title: "Child Marriage and Government Intervention", guide: "https://docs.google.com/document/d/e/2PACX-1vRjplJ15i5vdF7Bzzp9So9kOzI3hkaiFkRRNbNQIpJSgVRxr8PZeGoBJTfQqSBi8Ov8OozQeH_4O265/pub" }, { title: "School Lunches in Conflict Zones", guide: "https://docs.google.com/document/d/e/2PACX-1vQPRO5R9qSw5Ht9cLBeuh_6XzLc3NjfuFzPIamGYWaLoPZBn9R10a-GiflQG-YqXoROkF8HFtk9eSTy/pub" }] },
+  { short: "Hunger Games", name: "Specialized Committee", block: 2, topics: [{ title: "Post-Rebellion Conference", guide: "https://docs.google.com/document/d/e/2PACX-1vSidnmjhauz9xwLPaoH_Oz5dc0JSpka1uHau7xZKlg8pNFdngDiiYgjMKRn5N0L9ob4HIpAY5h9OLqV/pub" }] },
   { short: "Ad-Hoc", name: "Ad-Hoc Committee of the Secretary-General", block: 2, topics: [] },
-  { short: "SOCHUM", name: "Social, Humanitarian and Cultural Committee", block: 2, topics: [] },
-  { short: "UN Women", name: "UN Entity for Gender Equality", block: 2, topics: [] },
-  { short: "UNEP", name: "UN Environment Programme", block: 2, topics: [] },
-  { short: "UNESCO", name: "UN Educational, Scientific and Cultural Organization", block: 2, topics: [] }
+  { short: "SOCHUM", name: "Social, Humanitarian and Cultural Committee", block: 2, topics: [{ title: "Protection of Children on Digital Media", guide: "https://docs.google.com/document/d/e/2PACX-1vSE0Wxq-neuS9Of1HewMmEOFoL4it2XTszYyTmNCc9Pjv4l26LjO2QqN2zd4fUGsjblsGmTYBClTy7V/pub" }, { title: "Protection of Indigenous Populations", guide: "https://docs.google.com/document/d/e/2PACX-1vRUAKGWvHSZEU7MVxubZB5jcsIP5NRzOKYDcWSMmrdP8IlYfAbTqDWQKAMXSA4KfGdhMXfWPEpM39E0/pub" }] },
+  { short: "UN Women", name: "UN Entity for Gender Equality", block: 2, topics: [{ title: "Reproductive Rights & Access to Abortion in Latin America", guide: "https://docs.google.com/document/d/e/2PACX-1vS18mK-_IcjbZm2w-N26u7YYRnPr0MXUVwX0x8bAIfuCTk-U0idRIWE1v4MxxueO4oGJu-y_f8NHhMP/pub" }, { title: "Women's Freedom of Religious Dress in the Middle East and Europe", guide: "https://docs.google.com/document/d/e/2PACX-1vRwVVq_vIPKAE8FONzfLtZCTJcBRNHoN6hqkr3YWcZE5j-QUCLKFsVR54RhTZvX184UVTKyFBiTGaGA/pub" }] },
+  { short: "UNEP", name: "UN Environment Programme", block: 2, topics: [{ title: "Fossil Fuel Companies and Pollution/Climate Change", guide: "https://docs.google.com/document/d/e/2PACX-1vQtoi-ou8V5axM3a3kCpXfT4QUwA4zLnS1X-4sBfJ1xzwoIeQ9alp-O5FgSDHJORxS68UmhDxvU6n0i/pub" }, { title: "Environmental Impact of Artificial Intelligence", guide: "https://docs.google.com/document/d/e/2PACX-1vQWjFAwUIKVKj0x6Cj9MjG8gy-1G3KM2xDYav5Mpb38KdbXfKjFF5DikP7oYyvj7GTKB2RNwb41GGOK/pub" }] },
+  { short: "UNESCO", name: "UN Educational, Scientific and Cultural Organization", block: 2, topics: [{ title: "Loss of Cultural Sites as a Result of Waste Dumping", guide: "https://docs.google.com/document/d/e/2PACX-1vSYg7JdUg00KcM4IneAccW1rUbkzBg8zXQubLG90AYvk_SXA7_MTPpR8vyTzJA2JMpgVjLshvaSzvgb/pub" }, { title: "Environmental Destruction and Destruction of Heritage as a Result of Oil Drilling Policies", guide: "https://docs.google.com/document/d/e/2PACX-1vQ7cNLVqGPSXCUodQsdcm91mZBK0xJVtPZfkR2Qd5F8yIiDXYZfMrHKU_lzvitvKl32B-cfrL7-fMD9/pub" }] }
 ];
 
 const SCHEDULE = {
@@ -768,9 +776,9 @@ $$("[data-program]").forEach(a => {
 const pad = n => String(n).padStart(2, "0");
 $("#com-list").innerHTML = COMMITTEES.map((c, i) => {
   const n = c.topics.length;
-  const topics = n ? c.topics.map(t => `<li class="topic"><span>${esc(t.title)}</span>${t.guide
-      ? `<a class="btn btn-ink" style="min-height:2.4rem;font-size:0.85rem" href="${esc(t.guide)}" target="_blank" rel="noopener">Background guide <svg><use href="#out"/></svg></a>`
-      : `<span class="label">Guide coming soon</span>`}</li>`).join("")
+  const topics = n ? c.topics.map(t => (t.guide
+      ? `<li><a class="topic topic-link" href="${esc(t.guide)}" target="_blank" rel="noopener"><span class="topic-title">${esc(t.title)}</span><span class="topic-go">Background guide <svg><use href="#out"/></svg></span></a></li>`
+      : `<li class="topic"><span>${esc(t.title)}</span><span class="label">Guide coming soon</span></li>`)).join("")
     : `<li class="topic"><span>Topics and background guides for ${esc(c.short)} will be posted here. Check back closer to the conference.</span></li>`;
   return `<li class="com" data-block="${c.block}">
     <button class="com-row" type="button" aria-expanded="false" aria-controls="com-${i}">
