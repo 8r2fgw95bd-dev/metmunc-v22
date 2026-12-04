@@ -292,6 +292,10 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; text-wrap: 
 @media (hover: hover) and (pointer: fine) { .com-row:hover .com-name { transform: translateX(0.4rem); } }
 .com-full { color: var(--ink-2); font-size: 0.95rem; }
 .com-guides { display: block; font-size: 0.8rem; color: var(--ink-3); margin-top: 0.2rem; }
+.com-guides.ready { display: flex; width: max-content; max-width: 100%; align-items: center; gap: 0.35rem; margin-top: 0.45rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 500; }
+.com-guides.ready svg { width: 0.8rem; height: 0.8rem; transform: rotate(90deg); transition: transform 400ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .com-row:hover .com-guides.ready svg { transform: rotate(90deg) translateX(2px); } }
+.com.open .com-guides.ready svg { transform: rotate(-90deg); }
 .com-block { font-size: 0.8rem; font-weight: 500; color: var(--ink-2); justify-self: start; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
 .com-plus { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform 500ms var(--ease-out), background 300ms var(--ease), color 300ms var(--ease); }
 .com-plus svg { width: 0.85rem; height: 0.85rem; }
@@ -784,7 +788,7 @@ $("#com-list").innerHTML = COMMITTEES.map((c, i) => {
     <button class="com-row" type="button" aria-expanded="false" aria-controls="com-${i}">
       <span class="com-no">${pad(i + 1)}</span>
       <span class="com-name">${esc(c.short)}</span>
-      <span class="com-full">${esc(c.name)}<span class="com-guides">${c.topics.some(t => t.guide) ? "Background guides ready" : "Guides coming soon"}</span></span>
+      <span class="com-full">${esc(c.name)}${c.topics.some(t => t.guide) ? `<span class="com-guides ready">Click to access background guide${c.topics.filter(t => t.guide).length > 1 ? "s" : ""} <svg><use href="#arrow"/></svg></span>` : `<span class="com-guides">Guides coming soon</span>`}</span>
       <span class="com-block">${c.block ? "Block " + c.block : "Block TBA"}</span>
       <span class="com-plus" aria-hidden="true"><svg><use href="#plus"/></svg></span>
     </button>
