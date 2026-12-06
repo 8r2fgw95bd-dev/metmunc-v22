@@ -480,6 +480,13 @@ html.lenis, html.lenis body { height: auto; }
 .ann-open:hover, .ann-open:focus-visible { background: #22335f; }
 
 .ann-dlg { width: min(30rem, calc(100vw - 2rem)); padding: 0; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px rgba(6, 12, 28, 0.45); }
+.fx-box { display: grid; gap: 0.8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.fx-h { font-weight: 600; font-size: 1rem; } .fx-h small { font-weight: 400; color: var(--ink-3); font-size: 0.85rem; }
+.fx-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.fx-btn { font: inherit; font-size: 0.9rem; font-weight: 500; min-height: 3rem; padding: 0.5rem; border-radius: 0.7rem; border: 1px solid var(--line); background: var(--grey); color: var(--ink); cursor: pointer; transition: background 200ms var(--ease), color 200ms var(--ease); }
+.fx-btn.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (max-width: 420px) { .fx-pick { grid-template-columns: 1fr; } }
+.ann-dlg { max-height: calc(100dvh - 2rem); overflow: auto; }
 .ann-dlg [hidden] { display: none !important; }
 .ann-dlg::backdrop { background: rgba(6, 12, 28, 0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .ann-dlg form { display: grid; gap: 1rem; padding: clamp(1.25rem, 4vw, 1.75rem); margin: 0; }
@@ -783,9 +790,31 @@ html.lenis, html.lenis body { height: auto; }
     <p class="ann-msg" id="ann-edit-msg"></p>
     <div class="ann-row">
       <button class="btn ann-ghost" type="button" id="ann-clear">Take down</button>
-      <button class="btn ann-ghost" type="button" data-ann-close>Close</button>
       <button class="btn" type="submit" id="ann-post">Post to site</button>
     </div>
+    <div class="fx-box">
+      <span class="fx-h">Fun mode <small>(everyone sees it, 30 seconds max)</small></span>
+      <div class="fx-pick">
+        <button class="fx-btn" type="button" data-fx="disco" aria-pressed="false">🪩 Disco</button>
+        <button class="fx-btn" type="button" data-fx="crab" aria-pressed="false">🦀 Crab rave</button>
+        <button class="fx-btn" type="button" data-fx="faces" aria-pressed="false">❓ Mystery button</button>
+      </div>
+      <label>For
+        <select id="fx-secs">
+          <option value="5">5 seconds</option>
+          <option value="10">10 seconds</option>
+          <option value="15" selected>15 seconds</option>
+          <option value="20">20 seconds</option>
+          <option value="30">30 seconds</option>
+        </select>
+      </label>
+      <p class="ann-msg" id="fx-msg"></p>
+      <div class="ann-row">
+        <button class="btn ann-ghost" type="button" id="fx-try">Try it just for me</button>
+        <button class="btn" type="button" id="fx-go">Start for everyone</button>
+      </div>
+    </div>
+    <div class="ann-row"><button class="btn ann-ghost" type="button" data-ann-close>Close</button></div>
   </form>
 </dialog>
 
@@ -1145,6 +1174,7 @@ if (SMOOTH) {
 onScroll(scrollY);
 </script>
 <!-- Private visit counter (GoatCounter). Invisible to visitors. -->
+<script src="js/fx.js"></script>
 <script>
 /* Site announcement.
    Everyone reads announcement.json from this site. Posting writes that file to the
@@ -1175,11 +1205,11 @@ onScroll(scrollY);
   }
   function check() {
     fetch(ANN.path + "?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; }).then(show).catch(function () {});
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { show(a); if (a && a.fx) window.metFx && window.metFx.maybe(a.fx); }).catch(function () {});
   }
   $("ann-x").addEventListener("click", function () { if (shownId) localStorage.setItem("ann-dismissed", shownId); bar.classList.remove("on"); });
   check();
-  setInterval(check, 3 * 60 * 1000);
+  setInterval(check, 20 * 1000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
 
   /* ---- posting ---- */
@@ -1216,18 +1246,18 @@ onScroll(scrollY);
     if (live(d)) { cur.innerHTML = "<b>Live now</b> until " + fmt(d.expires) + ": "; cur.appendChild(document.createTextNode("“" + d.text + "”")); }
     else cur.textContent = "Nothing is posted right now.";
   }
-  function save(data, okMsg) {
-    var msg = $("ann-edit-msg"); msg.className = "ann-msg"; msg.textContent = "Saving…";
+  function save(patch, okMsg, msgEl) {
+    var msg = msgEl || $("ann-edit-msg"), data; msg.className = "ann-msg"; msg.textContent = "Saving…";
     return current().then(function (c) {
+      data = Object.assign({}, c.data || {}, patch);
       var json = JSON.stringify(data, null, 2) + "\n";
       var content = btoa(String.fromCharCode.apply(null, new TextEncoder().encode(json)));
-      var body = { message: data.text ? "Post site announcement" : "Take down site announcement", content: content, branch: ANN.branch };
+      var body = { message: patch.fx ? "Start fun mode: " + patch.fx.theme : patch.text ? "Post site announcement" : "Take down site announcement", content: content, branch: ANN.branch };
       if (c.sha) body.sha = c.sha;
       return api("PUT", body);
     }).then(function (r) {
       if (!r.ok) throw new Error("GitHub said " + r.status);
-      localStorage.removeItem("ann-dismissed");
-      show(data); describe(data);
+      if (!patch.fx) { localStorage.removeItem("ann-dismissed"); show(data); describe(data); }
       msg.textContent = okMsg;
     }).catch(function (e) { msg.className = "ann-msg err"; msg.textContent = "Couldn't save: " + e.message; });
   }
@@ -1268,6 +1298,23 @@ onScroll(scrollY);
     var t = $("ann-in").value.trim(); if (!t) return;
     save({ id: Date.now().toString(36), text: t, posted: Date.now(), expires: exp },
       "Posted. Visitors will see it within about a minute, until " + fmt(exp) + ".");
+  });
+  function fxPick() { var t = document.querySelector("[data-fx].on"); return t ? t.getAttribute("data-fx") : null; }
+  document.querySelectorAll("[data-fx]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-fx]").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    });
+  });
+  $("fx-try").addEventListener("click", function () {
+    var t = fxPick(), m = $("fx-msg"); if (!t) { m.className = "ann-msg err"; m.textContent = "Pick a theme first."; return; }
+    dlg.close(); window.metFx.run(t, +$("fx-secs").value);
+  });
+  $("fx-go").addEventListener("click", function () {
+    var t = fxPick(), m = $("fx-msg"); if (!t) { m.className = "ann-msg err"; m.textContent = "Pick a theme first."; return; }
+    var fx = { id: Date.now().toString(36), theme: t, secs: Math.min(30, +$("fx-secs").value), posted: Date.now() };
+    save({ fx: fx }, "Started. Everyone on the site will see it in about a minute.", m).then(function () {
+      if (m.className.indexOf("err") < 0) { localStorage.setItem("fx-played", fx.id); setTimeout(function () { dlg.close(); window.metFx.run(t, fx.secs); }, 900); }
+    });
   });
   $("ann-clear").addEventListener("click", function () {
     save({ id: Date.now().toString(36), text: "", posted: Date.now(), expires: 0 }, "Taken down. It disappears for everyone within about a minute.");
