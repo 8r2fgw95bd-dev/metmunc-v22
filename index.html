@@ -452,6 +452,53 @@ html.lenis, html.lenis body { height: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
 }
 @media print { .nav, .menu, .lightbox, .toast { display: none; } .chapters { height: auto; } }
+
+/* ---------- Site announcement (posted from the footer dot) ---------- */
+.ann {
+  position: fixed; z-index: 48; left: 50%; top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 0.75rem);
+  width: min(40rem, calc(100vw - 1.5rem)); display: flex; align-items: flex-start; gap: 0.85rem;
+  padding: 0.95rem 0.75rem 0.95rem 1.15rem; border-radius: 1rem;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(6, 12, 28, 0.28);
+  transform: translate(-50%, -1rem); opacity: 0; visibility: hidden;
+  transition: transform 600ms var(--ease-out), opacity 300ms var(--ease), visibility 0s 600ms;
+}
+.ann.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform 600ms var(--ease-out), opacity 300ms var(--ease), visibility 0s; }
+.menu-open .ann, .lb-open .ann { opacity: 0; visibility: hidden; }
+.ann-dot { flex: none; width: 0.5rem; height: 0.5rem; margin-top: 0.5rem; border-radius: 50%; background: var(--focus); box-shadow: 0 0 0 0 color-mix(in srgb, var(--focus) 45%, transparent); animation: ann-pulse 2.4s var(--ease) infinite; }
+@keyframes ann-pulse { 70% { box-shadow: 0 0 0 0.55rem transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.ann-body { flex: 1; min-width: 0; }
+.ann-k { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.2rem; }
+.ann-text { margin: 0; font-size: 0.98rem; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.ann-text a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ann-x { flex: none; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; font-size: 1.25rem; line-height: 1; transition: background 200ms var(--ease); }
+.ann-x:hover { background: var(--grey); }
+
+/* the tiny dot beside the credit: nearly the footer colour on purpose */
+.legal .credit { display: inline-flex; align-items: center; gap: 0.6rem; }
+.ann-open { width: 0.7rem; height: 0.7rem; padding: 0; border: 0; border-radius: 50%; background: #101d40; cursor: pointer; transition: background 300ms var(--ease); }
+.ann-open:hover, .ann-open:focus-visible { background: #16264f; }
+
+.ann-dlg { width: min(30rem, calc(100vw - 2rem)); padding: 0; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px rgba(6, 12, 28, 0.45); }
+.ann-dlg [hidden] { display: none !important; }
+.ann-dlg::backdrop { background: rgba(6, 12, 28, 0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.ann-dlg form { display: grid; gap: 1rem; padding: clamp(1.25rem, 4vw, 1.75rem); margin: 0; }
+.ann-dlg h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.6rem; letter-spacing: -0.01em; }
+.ann-dlg .hint { margin: -0.5rem 0 0; color: var(--ink-2); font-size: 0.9rem; }
+.ann-dlg label { display: grid; gap: 0.4rem; font-size: 0.85rem; font-weight: 500; color: var(--ink-2); }
+.ann-dlg input, .ann-dlg textarea, .ann-dlg select { font: inherit; font-size: 1rem; color: var(--ink); background: var(--grey); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.7rem 0.8rem; width: 100%; box-sizing: border-box; }
+.ann-dlg textarea { min-height: 6.5rem; resize: vertical; }
+.ann-dlg input:focus, .ann-dlg textarea:focus, .ann-dlg select:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.ann-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-end; }
+.ann-row .btn { min-height: 2.75rem; }
+.ann-ghost { --bg: transparent; --fg: var(--ink); border: 1px solid var(--line) !important; }
+.ann-msg { margin: 0; font-size: 0.875rem; min-height: 1.2em; color: var(--ink-2); }
+.ann-msg.err { color: #c2362b; }
+.ann-cur { margin: 0; padding: 0.8rem 0.9rem; border-radius: 0.6rem; background: var(--grey); font-size: 0.875rem; color: var(--ink-2); }
+.ann-cur b { color: var(--ink); font-weight: 600; }
+.ann-shake { animation: ann-shake 380ms var(--ease); }
+@keyframes ann-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .ann, .ann.on { transition: none; } .ann-dot, .ann-shake { animation: none; } }
 </style>
 </head>
 <body>
@@ -689,10 +736,55 @@ html.lenis, html.lenis body { height: auto; }
     <p class="wordmark" aria-hidden="true"><span>METMUNC</span></p>
     <div class="legal">
       <span>A student-run Model UN conference hosted by Plainview–Old Bethpage JFK High School.</span>
-      <span>Website made by Arnav Thakur</span>
+      <span class="credit">Website made by Arnav Thakur<button class="ann-open" type="button" data-ann-open aria-label="Staff announcements"></button></span>
     </div>
   </div>
 </footer>
+
+<!-- Site announcement banner + the password popup behind the footer dot -->
+<div class="ann" id="ann" role="status" aria-live="polite">
+  <span class="ann-dot" aria-hidden="true"></span>
+  <div class="ann-body"><span class="ann-k">Announcement</span><p class="ann-text" id="ann-text"></p></div>
+  <button class="ann-x" type="button" id="ann-x" aria-label="Dismiss announcement">&times;</button>
+</div>
+
+<dialog class="ann-dlg" id="ann-dlg" data-lenis-prevent>
+  <form id="ann-lock" method="dialog" autocomplete="off">
+    <h3>Staff only</h3>
+    <p class="hint">Enter the password to post an announcement.</p>
+    <label>Password<input type="password" id="ann-pw" required autocomplete="current-password"></label>
+    <p class="ann-msg" id="ann-lock-msg"></p>
+    <div class="ann-row">
+      <button class="btn ann-ghost" type="button" data-ann-close>Cancel</button>
+      <button class="btn" type="submit">Unlock</button>
+    </div>
+  </form>
+  <form id="ann-edit" method="dialog" hidden>
+    <h3>Site announcement</h3>
+    <p class="ann-cur" id="ann-cur">Checking what's up right now…</p>
+    <label>Message<textarea id="ann-in" maxlength="400" required placeholder="e.g. Doors open at 8:15. Use the main entrance on Kennedy Dr."></textarea></label>
+    <label>Show it for
+      <select id="ann-dur">
+        <option value="15">15 minutes</option>
+        <option value="60">1 hour</option>
+        <option value="180">3 hours</option>
+        <option value="360">6 hours</option>
+        <option value="720">12 hours</option>
+        <option value="1440" selected>1 day</option>
+        <option value="4320">3 days</option>
+        <option value="10080">1 week</option>
+        <option value="until">Until a date and time…</option>
+      </select>
+    </label>
+    <label id="ann-until-wrap" hidden>Until<input type="datetime-local" id="ann-until"></label>
+    <p class="ann-msg" id="ann-edit-msg"></p>
+    <div class="ann-row">
+      <button class="btn ann-ghost" type="button" id="ann-clear">Take down</button>
+      <button class="btn ann-ghost" type="button" data-ann-close>Close</button>
+      <button class="btn" type="submit" id="ann-post">Post to site</button>
+    </div>
+  </form>
+</dialog>
 
 <nav class="quick" id="quick" aria-label="Jump to a section">
   <span class="q-ind" aria-hidden="true"></span>
@@ -1050,6 +1142,135 @@ if (SMOOTH) {
 onScroll(scrollY);
 </script>
 <!-- Private visit counter (GoatCounter). Invisible to visitors. -->
+<script>
+/* Site announcement.
+   Everyone reads announcement.json from this site. Posting writes that file to the
+   GitHub repo with a token that is stored here only in encrypted form; the password
+   is the decryption key, so without it the token can't be recovered. */
+(function () {
+  var ANN = {
+    repo: "8r2fgw95bd-dev/metmunc-v22", branch: "main", path: "announcement.json",
+    key: {"iter":250000,"salt":"M2MTDxtzdS9AMY3LGwwELg==","iv":"AFGz3Mnju0cDxsPz","ct":"TrRMROcij4qs12YFTLwJJHA4IMzGTfpKQA9rhg+puBGVgsrc"}
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var bar = $("ann"), text = $("ann-text"), dlg = $("ann-dlg");
+  var token = null, shownId = null, hideTimer = null;
+
+  function linkify(el, s) {
+    el.textContent = "";
+    s.split(/(https?:\/\/[^\s]+)/g).forEach(function (part, i) {
+      if (i % 2) { var a = document.createElement("a"); a.href = part; a.textContent = part.replace(/^https?:\/\//, ""); a.target = "_blank"; a.rel = "noopener"; el.appendChild(a); }
+      else el.appendChild(document.createTextNode(part));
+    });
+  }
+  function live(a) { return a && a.text && a.expires > Date.now(); }
+  function show(a) {
+    clearTimeout(hideTimer);
+    if (!live(a) || localStorage.getItem("ann-dismissed") === a.id) { bar.classList.remove("on"); shownId = null; return; }
+    linkify(text, a.text); shownId = a.id; bar.classList.add("on");
+    hideTimer = setTimeout(function () { bar.classList.remove("on"); }, Math.min(a.expires - Date.now(), 2147483000));
+  }
+  function check() {
+    fetch(ANN.path + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(show).catch(function () {});
+  }
+  $("ann-x").addEventListener("click", function () { if (shownId) localStorage.setItem("ann-dismissed", shownId); bar.classList.remove("on"); });
+  check();
+  setInterval(check, 3 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+
+  /* ---- posting ---- */
+  var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+  function unlock(pw) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(ANN.key.salt), iterations: ANN.key.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    }).then(function (k) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(ANN.key.iv) }, k, b64(ANN.key.ct));
+    }).then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+  function api(method, body) {
+    return fetch("https://api.github.com/repos/" + ANN.repo + "/contents/" + ANN.path + (method === "GET" ? "?ref=" + ANN.branch + "&t=" + Date.now() : ""), {
+      method: method, cache: "no-store",
+      headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  }
+  function current() {
+    return api("GET").then(function (r) {
+      if (r.status === 404) return { sha: null, data: null };
+      if (!r.ok) throw new Error("GitHub said " + r.status);
+      return r.json().then(function (j) {
+        var raw = new TextDecoder().decode(b64(j.content.replace(/\n/g, "")));
+        var data = null; try { data = JSON.parse(raw); } catch (e) {}
+        return { sha: j.sha, data: data };
+      });
+    });
+  }
+  function fmt(t) { return new Date(t).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  function describe(d) {
+    var cur = $("ann-cur");
+    if (live(d)) { cur.innerHTML = "<b>Live now</b> until " + fmt(d.expires) + ": "; cur.appendChild(document.createTextNode("“" + d.text + "”")); }
+    else cur.textContent = "Nothing is posted right now.";
+  }
+  function save(data, okMsg) {
+    var msg = $("ann-edit-msg"); msg.className = "ann-msg"; msg.textContent = "Saving…";
+    return current().then(function (c) {
+      var json = JSON.stringify(data, null, 2) + "\n";
+      var content = btoa(String.fromCharCode.apply(null, new TextEncoder().encode(json)));
+      var body = { message: data.text ? "Post site announcement" : "Take down site announcement", content: content, branch: ANN.branch };
+      if (c.sha) body.sha = c.sha;
+      return api("PUT", body);
+    }).then(function (r) {
+      if (!r.ok) throw new Error("GitHub said " + r.status);
+      localStorage.removeItem("ann-dismissed");
+      show(data); describe(data);
+      msg.textContent = okMsg;
+    }).catch(function (e) { msg.className = "ann-msg err"; msg.textContent = "Couldn't save: " + e.message; });
+  }
+
+  document.querySelectorAll("[data-ann-open]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $("ann-lock").hidden = !!token; $("ann-edit").hidden = !token;
+      dlg.showModal();
+      if (token) current().then(function (c) { describe(c.data); }).catch(function () {});
+      else $("ann-pw").focus();
+    });
+  });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.hasAttribute("data-ann-close")) dlg.close(); });
+
+  $("ann-lock").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var m = $("ann-lock-msg"); m.className = "ann-msg"; m.textContent = "Checking…";
+    unlock($("ann-pw").value).then(function (t) {
+      token = t; $("ann-pw").value = ""; m.textContent = "";
+      $("ann-lock").hidden = true; $("ann-edit").hidden = false; $("ann-in").focus();
+      current().then(function (c) { describe(c.data); }).catch(function (err) { $("ann-cur").textContent = "Couldn't reach GitHub (" + err.message + ")."; });
+    }).catch(function () {
+      m.className = "ann-msg err"; m.textContent = "Wrong password.";
+      var f = $("ann-lock"); f.classList.remove("ann-shake"); void f.offsetWidth; f.classList.add("ann-shake");
+    });
+  });
+
+  $("ann-dur").addEventListener("change", function () {
+    var u = this.value === "until"; $("ann-until-wrap").hidden = !u;
+    if (u && !$("ann-until").value) { var d = new Date(Date.now() + 864e5); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); $("ann-until").value = d.toISOString().slice(0, 16); }
+  });
+
+  $("ann-edit").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("ann-dur").value, exp = v === "until" ? new Date($("ann-until").value).getTime() : Date.now() + v * 60000;
+    var msg = $("ann-edit-msg");
+    if (!(exp > Date.now())) { msg.className = "ann-msg err"; msg.textContent = "Pick a time in the future."; return; }
+    var t = $("ann-in").value.trim(); if (!t) return;
+    save({ id: Date.now().toString(36), text: t, posted: Date.now(), expires: exp },
+      "Posted. Visitors will see it within about a minute, until " + fmt(exp) + ".");
+  });
+  $("ann-clear").addEventListener("click", function () {
+    save({ id: Date.now().toString(36), text: "", posted: Date.now(), expires: 0 }, "Taken down. It disappears for everyone within about a minute.");
+  });
+})();
+</script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script>
 <script data-goatcounter="https://arnavt.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
