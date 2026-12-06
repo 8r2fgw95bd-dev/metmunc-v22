@@ -2,5 +2,11 @@
   "id": "mxb7lwtm",
   "text": "",
   "posted": 1796523334762,
-  "expires": 0
+  "expires": 0,
+  "fx": {
+    "id": "mxb8439u",
+    "theme": "disco",
+    "secs": 30,
+    "posted": 1796524182930
+  }
 }
