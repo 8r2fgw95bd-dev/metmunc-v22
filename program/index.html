@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>METMUNC Chair Console</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Layout: a navy console bar with the committee name and procedure tabs, then one working
+   surface per procedure. The timer and the current speaker are the two things read from the back of the room. */
+:root {
+  --paper: #ffffff;
+  --grey: #eef0f3;
+  --grey-2: #e2e6ec;
+  --ink: #0c1530;
+  --ink-2: #4a5470;
+  --ink-3: #6b7490;
+  --line: rgba(12, 21, 48, 0.14);
+  --navy: #0f1f45;
+  --navy-deep: #0b1633;
+  --on-navy: #ffffff;
+  --on-navy-2: rgba(255, 255, 255, 0.68);
+  --navy-line: rgba(255, 255, 255, 0.16);
+  --steel: #a9bbdf;
+  --focus: #2f62d0;
+  --bar: #0f1f45;
+  --warn: #c0392b;
+  --yes: #1f6f4a;
+  --no: #b0352a;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0a1227; --grey: #0f1932; --grey-2: #16223f;
+    --ink: #eef1f8; --ink-2: #aab3c8; --ink-3: #828ca4; --line: rgba(255, 255, 255, 0.13);
+    --navy: #0f1f45; --navy-deep: #070e22; --bar: #a9bbdf;
+    --focus: #8fb0ff; --warn: #ff6b5b; --yes: #5fd39a; --no: #ff7a6b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0a1227; --grey: #0f1932; --grey-2: #16223f;
+  --ink: #eef1f8; --ink-2: #aab3c8; --ink-3: #828ca4; --line: rgba(255, 255, 255, 0.13);
+  --navy: #0f1f45; --navy-deep: #070e22; --bar: #a9bbdf;
+  --focus: #8fb0ff; --warn: #ff6b5b; --yes: #5fd39a; --no: #ff7a6b; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--navy-deep); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 88rem; margin: 0 auto; }
+
+/* Buttons */
+.btn { --bg: var(--ink); --fg: var(--paper); display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.15rem; border: 1px solid transparent; border-radius: 999px; background: var(--bg); color: var(--fg); font-weight: 500; cursor: pointer; transition: transform 150ms var(--ease), background-color 200ms var(--ease), opacity 200ms; white-space: nowrap; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn-quiet { --bg: transparent; --fg: var(--ink); border-color: var(--line); }
+.btn-quiet:hover { --bg: var(--grey); }
+.btn-sm { min-height: 2.25rem; padding: 0 0.9rem; font-size: 0.875rem; }
+.btn-on-navy { --bg: transparent; --fg: var(--on-navy); border-color: var(--navy-line); }
+.btn-on-navy:hover { --bg: rgba(255, 255, 255, 0.08); }
+.icon { width: 1.1em; height: 1.1em; flex: none; }
+
+.field { width: 100%; min-height: 2.75rem; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); transition: border-color 200ms; }
+.field:focus { border-color: var(--focus); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent); }
+textarea.field { padding: 0.75rem 0.9rem; min-height: 9rem; resize: vertical; line-height: 1.5; }
+.row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.row > .field { flex: 1 1 12rem; min-width: 0; }
+
+/* ---------- Password gate ---------- */
+.gate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--navy-deep); color: var(--on-navy); padding: max(16px, env(safe-area-inset-left, 0px)); }
+.gate-card { width: min(26rem, 100%); display: grid; gap: 1.25rem; }
+.gate .mark { font-family: var(--serif); font-size: 1.1rem; color: var(--on-navy-2); }
+.gate h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1.02; letter-spacing: -0.02em; }
+.gate p { margin: 0; color: var(--on-navy-2); }
+.gate .field { background: rgba(255, 255, 255, 0.06); border-color: var(--navy-line); color: var(--on-navy); font-size: 1.05rem; }
+.gate .field::placeholder { color: rgba(255, 255, 255, 0.45); }
+.gate .btn { --bg: #ffffff; --fg: #0b1633; }
+.gate-error { min-height: 1.4em; color: #ffb4a8; font-size: 0.9rem; }
+.gate-card.shake { animation: shake 360ms var(--ease); }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+/* ---------- Console bar ---------- */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--navy-deep); color: var(--on-navy); }
+.bar-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.85rem 0.4rem; }
+.who { display: flex; align-items: baseline; gap: 0.75rem; min-width: 0; }
+.who .mark { font-family: var(--serif); font-size: 1rem; color: var(--on-navy-2); white-space: nowrap; }
+.committee-name { appearance: none; border: 0; background: none; padding: 0.1rem 0.35rem; margin-left: -0.35rem; border-radius: 6px; color: var(--on-navy); font-family: var(--serif); font-size: clamp(1.35rem, 2.6vw, 1.9rem); letter-spacing: -0.015em; cursor: pointer; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.committee-name:hover { background: rgba(255, 255, 255, 0.08); }
+.tools { display: flex; gap: 0.4rem; flex: none; }
+.tools .btn { padding: 0 0.8rem; }
+.tools .btn span { display: none; }
+@media (min-width: 900px) { .tools .btn span { display: inline; } }
+
+.tabs { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { position: relative; appearance: none; border: 0; background: none; color: var(--on-navy-2); padding: 0.7rem 0.85rem 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: color 200ms; }
+.tab:first-child { margin-left: -0.85rem; }
+.tab:hover { color: var(--on-navy); }
+.tab[aria-selected="true"] { color: var(--on-navy); }
+.tab::after { content: ""; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--steel); transform: scaleX(0); transition: transform 300ms var(--ease-out); }
+.tab[aria-selected="true"]::after { transform: scaleX(1); }
+.tab .k { margin-left: 0.4rem; font-size: 0.72rem; opacity: 0.5; }
+
+/* ---------- Stage ---------- */
+main { padding-block: clamp(1.25rem, 3vw, 2.25rem) 4rem; }
+.heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.9rem; margin-bottom: clamp(1rem, 2.5vw, 1.75rem); }
+.heading h2 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.1; }
+.topic { font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink-2); border-radius: 6px; padding: 0 0.3rem; outline: none; min-width: 3ch; }
+.topic:hover { background: var(--grey); }
+.topic:focus { background: var(--grey); color: var(--ink); }
+.topic:empty::before { content: attr(data-placeholder); color: var(--ink-3); }
+
+.grid { display: grid; gap: clamp(1rem, 2vw, 1.5rem); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 980px) {
+  .grid.split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .grid.mod { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+.panel { min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); padding: clamp(1.1rem, 2.4vw, 1.75rem); }
+.panel.tinted { background: var(--grey); border-color: transparent; }
+
+/* ---------- Timer ---------- */
+.timer { display: grid; gap: 1.1rem; }
+.clock { font-family: var(--serif); font-weight: 400; font-size: clamp(5rem, 15vw, 11rem); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; transition: color 300ms; }
+.unmod .clock { font-size: clamp(6rem, 22vw, 17rem); text-align: center; }
+.clock.low { color: var(--warn); }
+.clock.done { animation: blink 0.5s steps(1) 3; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.track { height: 12px; border-radius: 999px; background: var(--grey-2); overflow: hidden; }
+.fill { height: 100%; width: 100%; border-radius: inherit; background: var(--bar); transform-origin: left center; }
+.fill { transition: background-color 400ms; }
+.fill.low { background: var(--warn); }
+.timer-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.play { min-width: 7.5rem; }
+.presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { appearance: none; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.875rem; cursor: pointer; transition: background-color 200ms, border-color 200ms; }
+.chip:hover { background: var(--grey); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.set-time { display: flex; gap: 0.4rem; flex: 1 1 14rem; min-width: 0; }
+.set-time .field { min-height: 2.25rem; max-width: 9rem; }
+.switches { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-top: 0.25rem; border-top: 1px solid var(--line); padding-block: 0.9rem 0; }
+
+/* Switch */
+.switch { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.9rem; color: var(--ink-2); user-select: none; }
+.switch input { appearance: none; width: 2.4rem; height: 1.4rem; margin: 0; border-radius: 999px; background: var(--grey-2); position: relative; cursor: pointer; transition: background-color 200ms; flex: none; }
+.switch input::after { content: ""; position: absolute; top: 0.2rem; left: 0.2rem; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 250ms var(--ease-out); }
+.switch input:checked { background: var(--focus); }
+.switch input:checked::after { transform: translateX(1rem); }
+
+/* ---------- Speakers ---------- */
+.floor { display: grid; gap: 0.2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+.current { font-family: var(--serif); font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.current.empty { color: var(--ink-3); font-style: italic; }
+.nextup { display: flex; gap: 0.6rem; align-items: baseline; color: var(--ink-2); font-size: 1.05rem; }
+.nextup b { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.queue { list-style: none; margin: 0; padding: 0.4rem 0; max-height: 18rem; overflow-y: auto; }
+.queue li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--line); animation: rise 300ms var(--ease-out); }
+.queue li:last-child { border-bottom: 0; }
+.queue .n { width: 1.6rem; color: var(--ink-3); font-size: 0.85rem; flex: none; }
+.queue .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.queue .rm { appearance: none; border: 0; background: none; color: var(--ink-3); width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; display: grid; place-items: center; flex: none; }
+.queue .rm:hover { background: var(--grey); color: var(--no); }
+.queue-empty { padding: 0.9rem 0.25rem; color: var(--ink-3); font-size: 0.92rem; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.speaker-actions { display: grid; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.count-note { color: var(--ink-3); font-size: 0.85rem; }
+
+/* ---------- Moderated caucus ---------- */
+.proposer { display: grid; gap: 1rem; }
+.proposer .field.big { font-family: var(--serif); font-size: 1.5rem; min-height: 3.4rem; }
+.word { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.word .chip { padding: 0.75rem; font-size: 1rem; font-weight: 500; border-radius: 12px; text-align: center; }
+.word .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* ---------- Voting ---------- */
+.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.vote { appearance: none; text-align: left; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); padding: 1rem 1.1rem 1.1rem; cursor: pointer; display: grid; gap: 0.25rem; transition: transform 150ms var(--ease), border-color 200ms, background-color 200ms; min-width: 0; }
+.vote:hover { border-color: var(--ink-3); }
+.vote:active { transform: scale(0.98); }
+.vote .v { font-family: var(--serif); font-size: clamp(3rem, 8vw, 6rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.vote.for .label { color: var(--yes); }
+.vote.against .label { color: var(--no); }
+.vote .hint { font-size: 0.8rem; color: var(--ink-3); }
+.v.bump { animation: bump 260ms var(--ease-out); }
+@keyframes bump { 40% { transform: scale(1.08); } }
+.result { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.stack { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--grey-2); }
+.stack span { height: 100%; transition: width 400ms var(--ease-out); }
+.stack .s-for { background: var(--yes); }
+.stack .s-ab { background: var(--ink-3); opacity: 0.5; }
+.stack .s-ag { background: var(--no); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem 1.5rem; margin: 0; }
+.facts div { display: grid; gap: 0.1rem; }
+.facts dd { margin: 0; font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.verdict { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.85rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; background: var(--grey); color: var(--ink-2); width: fit-content; }
+.verdict::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: currentColor; }
+.verdict.pass { color: var(--yes); background: color-mix(in srgb, var(--yes) 12%, transparent); }
+.verdict.fail { color: var(--no); background: color-mix(in srgb, var(--no) 12%, transparent); }
+.vote-settings { display: grid; gap: 1rem; }
+.vote-settings .row .field { max-width: 12rem; }
+.switch-list { display: grid; gap: 0.7rem; }
+
+/* ---------- Drawers ---------- */
+.scrim { position: fixed; inset: 0; z-index: 35; background: rgba(5, 10, 25, 0.45); opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease); }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min(28rem, 100%); background: var(--paper); border-left: 1px solid var(--line); transform: translateX(102%); transition: transform 420ms var(--ease-out); display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 1.25rem) max(1.25rem, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 1.25rem) 1.25rem; gap: 1.1rem; overflow-y: auto; }
+.drawer.open { transform: none; }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.drawer-head h3 { font-size: 1.6rem; letter-spacing: -0.01em; }
+.close { appearance: none; border: 1px solid var(--line); background: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; cursor: pointer; display: grid; place-items: center; flex: none; }
+.close:hover { background: var(--grey); }
+.drawer p.help { margin: 0; color: var(--ink-2); font-size: 0.92rem; }
+.section { display: grid; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.notes-list { display: grid; gap: 0.5rem; }
+.note { position: relative; border-radius: 12px; background: var(--grey); padding: 0.75rem 2.5rem 0.75rem 0.9rem; animation: rise 300ms var(--ease-out); }
+.note [contenteditable] { outline: none; min-height: 1.5em; overflow-wrap: anywhere; }
+.note.reminder { cursor: copy; }
+.note.reminder .tag { display: block; margin-bottom: 0.15rem; }
+.note .x { position: absolute; top: 0.45rem; right: 0.45rem; appearance: none; border: 0; background: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; cursor: pointer; color: var(--ink-3); display: grid; place-items: center; }
+.note .x:hover { background: var(--grey-2); color: var(--ink); }
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem); z-index: 60; transform: translate(-50%, 1rem); opacity: 0; background: var(--ink); color: var(--paper); padding: 0.6rem 1.1rem; border-radius: 999px; font-size: 0.9rem; pointer-events: none; transition: opacity 250ms, transform 350ms var(--ease-out); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Committee picker */
+.picker-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.5rem; }
+.pick { appearance: none; text-align: left; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 0.7rem 0.85rem; cursor: pointer; display: grid; gap: 0.1rem; transition: border-color 200ms, background-color 200ms; min-width: 0; }
+.pick:hover { border-color: var(--ink-3); }
+.pick[aria-current="true"] { border-color: var(--ink); background: var(--grey); }
+.pick b { font-weight: 500; overflow-wrap: anywhere; }
+.pick small { color: var(--ink-3); font-size: 0.78rem; }
+details summary { cursor: pointer; color: var(--ink-2); font-size: 0.92rem; padding: 0.25rem 0; }
+details[open] summary { margin-bottom: 0.6rem; }
+
+/* Big display */
+.billboard { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; background: var(--navy-deep); color: #fff; padding: max(24px, env(safe-area-inset-left, 0px)); opacity: 0; pointer-events: none; transition: opacity 350ms var(--ease); }
+.billboard.open { opacity: 1; pointer-events: auto; }
+.billboard-text { max-width: 22ch; font-family: var(--serif); font-size: clamp(2.5rem, 8vw, 7rem); line-height: 1.05; letter-spacing: -0.025em; text-align: center; outline: none; overflow-wrap: anywhere; }
+.billboard .close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 1rem); right: max(1rem, env(safe-area-inset-right, 0px)); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+.billboard .close:hover { background: rgba(255, 255, 255, 0.1); }
+.billboard small { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem); left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; }
+
+footer { padding-block: 0 2rem; color: var(--ink-3); font-size: 0.82rem; }
+footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+kbd { font: 500 0.75rem var(--sans); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0.05rem 0.35rem; }
+
+.view { animation: viewIn 380ms var(--ease-out); }
+@keyframes viewIn { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 560px) {
+  .tally { grid-template-columns: 1fr; }
+  .vote { grid-template-columns: 1fr auto; align-items: center; }
+  .vote .v { grid-row: span 2; font-size: 3.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Password gate -->
+<div class="gate" id="gate">
+  <form class="gate-card" id="gate-form" autocomplete="off">
+    <span class="mark">METMUNC</span>
+    <h1>Chair console</h1>
+    <p>For committee chairs running sessions. Enter the password from the Secretariat.</p>
+    <label class="label" for="gate-input" style="color:rgba(255,255,255,.6)">Password</label>
+    <input class="field" id="gate-input" type="password" autocomplete="off" autofocus>
+    <button class="btn" type="submit">Open console</button>
+    <div class="gate-error" id="gate-error" role="alert"></div>
+  </form>
+</div>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="inner">
+      <div class="bar-top">
+        <div class="who">
+          <span class="mark">METMUNC</span>
+          <button class="committee-name" id="committee-name" title="Change committee">Choose committee</button>
+        </div>
+        <div class="tools">
+          <button class="btn btn-sm btn-on-navy" id="open-notes" title="Notes and big display (B)">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h7l3 3v11H5z"/><path d="M8 9h5M8 12h5"/></svg><span>Notes</span>
+          </button>
+          <button class="btn btn-sm btn-on-navy" id="fullscreen" title="Full screen (F)">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg><span>Full screen</span>
+          </button>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Procedure">
+        <button class="tab" role="tab" data-mode="speakers">Speakers’ list<span class="k">1</span></button>
+        <button class="tab" role="tab" data-mode="mod">Moderated caucus<span class="k">2</span></button>
+        <button class="tab" role="tab" data-mode="unmod">Unmoderated caucus<span class="k">3</span></button>
+        <button class="tab" role="tab" data-mode="voting">Voting<span class="k">4</span></button>
+        <button class="tab" role="tab" data-mode="crisis">Crisis<span class="k">5</span></button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="inner" id="stage"></div>
+</main>
+
+<footer class="wrap">
+  <div class="inner">
+    <span>Shortcuts: <kbd>Space</kbd> start or pause · <kbd>R</kbd> reset timer · <kbd>N</kbd> next speaker · <kbd>1</kbd>–<kbd>5</kbd> switch procedure</span>
+    <span>Made by Arnav Thakur</span>
+  </div>
+</footer>
+
+<!-- Templates -->
+<template id="t-timer">
+  <section class="panel timer" aria-label="Timer">
+    <div class="clock" data-clock>00:30</div>
+    <div class="track"><div class="fill" data-fill></div></div>
+    <div class="timer-controls">
+      <button class="btn play" data-play>Start</button>
+      <button class="btn btn-quiet" data-reset>Reset</button>
+      <div class="presets" data-presets></div>
+    </div>
+    <form class="set-time" data-setform>
+      <input class="field num" data-timeinput placeholder="mm:ss" inputmode="numeric" aria-label="Custom time in minutes and seconds">
+      <button class="btn btn-quiet btn-sm" type="submit">Set time</button>
+    </form>
+    <div class="switches">
+      <label class="switch"><input type="checkbox" data-opt="smooth"> Smooth bar</label>
+      <label class="switch"><input type="checkbox" data-opt="warn"> Red in last 5 seconds</label>
+    </div>
+  </section>
+</template>
+
+<template id="t-speakers">
+  <section class="panel tinted" aria-label="Speakers">
+    <div class="floor">
+      <span class="label">Has the floor</span>
+      <div class="current" data-current></div>
+      <div class="nextup"><span class="label">Next</span><b data-next>—</b></div>
+    </div>
+    <ol class="queue" data-queue></ol>
+    <div class="speaker-actions">
+      <div class="row">
+        <button class="btn" data-advance>Next speaker</button>
+        <button class="btn btn-quiet btn-sm" data-edit>Edit order</button>
+        <span class="count-note" data-count></span>
+      </div>
+      <form class="row" data-addform>
+        <input class="field" data-addinput placeholder="Add a delegation to the list" aria-label="Add a delegation to the list">
+        <button class="btn btn-quiet" type="submit">Add</button>
+      </form>
+      <div data-editbox hidden class="section" style="border-top:0;padding-top:0">
+        <label class="label" data-editlabel>Speaking order, one per line</label>
+        <textarea class="field" data-editarea></textarea>
+        <div class="row"><button class="btn btn-sm" data-editsave>Save order</button><button class="btn btn-quiet btn-sm" data-editcancel>Cancel</button></div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- Drawers -->
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer-committee" aria-label="Committee" aria-hidden="true">
+  <div class="drawer-head"><h3>Committee</h3><button class="close" data-close aria-label="Close"><svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+  <p class="help">Pick the committee you’re chairing.</p>
+  <div class="picker-list" id="picker-now"></div>
+  <details>
+    <summary>Committees from past conferences</summary>
+    <div class="picker-list" id="picker-past"></div>
+  </details>
+  <form class="section" id="custom-committee">
+    <label class="label" for="custom-committee-input">Or type a committee name</label>
+    <div class="row"><input class="field" id="custom-committee-input" placeholder="e.g. Joint Crisis Cabinet"><button class="btn btn-quiet" type="submit">Use</button></div>
+  </form>
+</aside>
+
+<aside class="drawer" id="drawer-notes" aria-label="Notes" aria-hidden="true">
+  <div class="drawer-head"><h3>Notes</h3><button class="close" data-close aria-label="Close"><svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+  <form class="section" id="billboard-form" style="border-top:0;padding-top:0">
+    <label class="label" for="billboard-input">Big display</label>
+    <p class="help">Puts one message across the whole screen for the room, like “Lunch until 12:30”.</p>
+    <div class="row"><input class="field" id="billboard-input" placeholder="Message for the room"><button class="btn" type="submit">Show</button></div>
+  </form>
+  <div class="section">
+    <span class="label">Your notes</span>
+    <p class="help">Notes are editable. Reminders copy their text when you click them.</p>
+    <div class="row">
+      <button class="btn btn-quiet btn-sm" id="add-note">New note</button>
+      <button class="btn btn-quiet btn-sm" id="add-reminder">New reminder</button>
+      <button class="btn btn-quiet btn-sm" id="clear-notes">Clear all</button>
+    </div>
+    <div class="notes-list" id="notes-list"></div>
+  </div>
+</aside>
+
+<div class="billboard" id="billboard" aria-hidden="true">
+  <button class="close" id="billboard-close" aria-label="Close big display"><svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  <div class="billboard-text" id="billboard-text" contenteditable="true" spellcheck="false"></div>
+  <small>Click the text to edit it. Press Esc to close.</small>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  /* ---------- Data ---------- */
+  // SHA-256 of the console password. The check runs in the browser, so this keeps casual visitors out, nothing more.
+  const PASS_HASH = "f266c463b39f96199670b8eee55219f9cb2f8bf6e4c9631b3459e0c34924e047";
+
+  // This year's committees. Rosters marked "2022" are the lists from the old console and need checking against this year's assignments.
+  const ROSTER_2022 = {
+    "ASEAN": ['Vietnam', 'Philippines', 'Thailand', 'Brunei', 'Indonesia', 'Malaysia', 'Singapore', 'Laos', 'Myanmar', 'Cambodia', 'China', 'Japan', 'South Korea', 'North Korea (DPRK)', 'Taiwan', 'Bangladesh', 'Maldives', 'Mongolia', 'Russia', 'India', 'Pakistan', 'Afghanistan', 'Nepal', 'Kyrgyzstan', 'Hong Kong', 'Timor-Leste', 'Bhutan', 'Tajikistan', 'Turkmenistan', 'Armenia'],
+    "Congress of Vienna": ["Arthur Wellesley, 1st Duke of Wellington", "Joaquim Lobo Silveira, 7th Count of Oriola", "António de Saldanha da Gama, Count of Porto Santo", "Count Carl Löwenhielm", "Jean-Louis-Paul-François, 5th Duke of Noailles", "Klemens Wenzel, Prince von Metternich", "André Dupin", "Count Karl Robert Nesselrode", "Pedro de Sousa Holstein, 1st Count of Palmela", "Robert Stewart, Viscount Castlereagh", "Emmerich Joseph, Duke of Dalberg", "Baron Johann von Wessenberg", "Prince Andrey Kirillovich Razumovsky", "Charles Stewart, 1st Baron Stewart", "Pedro Gómez Labrador, Marquis of Labrador", "Richard Le Poer Trench, 2nd Earl of Clancarty", "Friedrich von Gentz", "Baron Wilhelm von Humboldt", "William Cathcart, 1st Earl Cathcart", "Prince Karl August von Hardenberg", "Charles Maurice de Talleyrand-Périgord", "Count Gustav Ernst von Stackelberg"],
+    "ECOSOC": ["Islamic Republic Government of Afghanistan", "Pakistan", "Iran", "Nigeria", "Uganda", "Zimbabwe", "United States of America", "United Kingdom", "China", "Australia", "France", "Russian Federation", "Italy", "Turkey", "India", "Japan", "Peru", "Germany", "Iraq", "Brazil", "New Zealand", "Moldova", "Botswana", "Lebanon", "Somalia", "Mauritania", "Kazakhstan", "Democratic Republic of the Congo", "Sweden", "Central African Republic"],
+    "Interpol": ["Russian Federation", "Georgia", "Albania", "Armenia", "Montenegro", "Serbia", "Greece", "Italy", "Mexico", "Israel", "Qatar", "Cambodia", "Thailand", "Japan", "Syria", "Iraq", "United States of America", "China", "Germany", "Hong Kong", "Libya", "Vietnam", "United Kingdom", "France", "Afghanistan", "Brazil", "Indonesia"],
+    "NATO": ["Belgium", "Canada", "Croatia", "Denmark", "France", "Germany", "Greece", "Hungary", "Iceland", "Italy", "Latvia", "Netherlands", "North Macedonia", "Norway", "Poland", "Romania", "Spain", "Turkey", "The United Kingdom", "The United States"],
+    "Security Council": ["Central African Republic", "Myanmar", "China", "France", "Russian Federation", "United Kingdom", "United States of America", "DPRK", "India", "Bangladesh", "Nigeria", "South Africa", "Chad", "Sudan", "Iran"],
+    "Supreme Court": ["Chief Justice John Roberts", "Justice Clarence Thomas", "Justice Samuel Alito", "Justice Neil Gorsuch", "Justice Brett Kavanaugh", "Justice Amy Coney Barret", "Justice Anthony Kennedy", "Justice Antonin Scalia", "Justice Roger Taney", "Justice Ketanji Brown Jackson", "Justice Sonia Sotomayor", "Justice Elena Kagan", "Justice Ruth Bader Ginsburg", "Justice Thurgood Marshall", "Justice Earl Warren"],
+    "UNEP": ["India", "China", "Bangladesh", "United States of America", "Vietnam", "Indonesia", "South Korea", "Canada", "Mexico", "Mongolia", "Botswana", "Pakistan", "Brunei", "Cambodia", "France", "Malaysia", "Myanmar", "Philippines", "Singapore", "Thailand", "Jordan", "Saudi Arabia", "Qatar", "Spain", "Kuwait", "Germany", "Laos", "Kyrgyzstan"],
+    "UNICEF": ["United States of America", "United Kingdom", "China", "Canada", "France", "Russian Federation", "Germany", "India", "North Korea", "Pakistan", "New Zealand", "Iraq", "Yemen", "Democratic Republic of Congo", "Zimbabwe", "Japan", "Brazil", "Italy", "Israel", "Australia", "Switzerland", "Haiti", "Ethiopia", "Mexico", "Spain", "Ukraine", "Ireland", "Thailand", "Egypt", "Sudan"],
+    "UNODC": ["Brazil", "Bolivia", "United States of America", "United Kingdom", "UAE", "South Africa", "Senegal", "Colombia", "China", "Italy", "Mexico", "Nigeria", "Argentina", "Guatemala", "Ethiopia", "Egypt", "Central African Republic", "Russian Federation", "Afghanistan", "Austria", "Cambodia", "Germany", "The Gambia", "Guyana", "Peru", "Zimbabwe", "New Zealand", "Lebanon", "Kenya", "Iraq", "Indonesia"],
+    "WHO": ["United States of America", "China", "United Kingdom", "Russian Federation", "France", "Kenya", "Egypt", "Myanmar", "Italy", "Panama", "Fiji", "India", "Japan", "Sweden", "Australia", "Israel", "Syria", "Mexico", "Peru", "Cuba", "Singapore", "South Korea", "North Korea", "Ethiopia", "Rwanda", "Pakistan", "Poland", "Turkey", "Germany", "Lebanon"],
+    "DISEC": ["United States of America", "United Kingdom", "Russian Federation", "China", "France", "Italy", "Turkey", "Greece", "Iran", "Syria", "Israel", "Germany", "Egypt", "Algeria", "Ukraine", "Tunisia", "Morocco", "Libya", "India", "Pakistan", "Spain", "Ethiopia", "South Korea", "North Korea", "Kenya"],
+    "UNESCO": ["United States of America", "Russian Federation", "United Kingdom", "France", "China", "North Korea", "Cuba", "Germany", "Spain", "South Africa", "Syria", "Namibia", "Papua New Guinea", "India", "Iraq", "Iran", "Israel", "Mexico", "Ethiopia", "Saudi Arabia", "Vietnam", "Czech Republic", "Brazil", "Democratic Republic of Congo", "Turkey", "Italy", "New Zealand", "Sudan", "Myanmar", "Tanzania", "Japan", "Yemen", "Peru", "Libya"],
+    "UNCTAD": ["United States of America", "Venezuela", "China", "Russian Federation", "Mexico", "Egypt", "Syria", "France", "Greece", "Australia", "Germany", "Saudi Arabia", "Kenya", "Cambodia", "India", "Nigeria", "South Africa", "Canada", "Democratic Republic of the Congo", "Brazil", "Ethiopia", "United Kingdom", "Italy", "South Korea", "Japan", "North Korea", "Iran", "Indonesia", "Afghanistan", "Israel"]
+  };
+  const THIS_YEAR = [
+    { name: "Ad-Hoc" }, { name: "Hunger Games" }, { name: "UNEP", from: "UNEP" },
+    { name: "SCOTUS", from: "Supreme Court" }, { name: "UNESCO", from: "UNESCO" }, { name: "SOCHUM" },
+    { name: "UN Women" }, { name: "UNICEF", from: "UNICEF" }, { name: "Historical (Russian Revolution)" },
+    { name: "Security Council", from: "Security Council" }, { name: "Interpol", from: "Interpol" }
+  ];
+  const PAST = Object.keys(ROSTER_2022).filter(k => !THIS_YEAR.some(c => c.from === k));
+  const PRESETS = [30, 45, 60, 90, 120, 300];
+
+  /* ---------- Storage (best effort) ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("metmunc-console:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("metmunc-console:" + k, JSON.stringify(v)); } catch {} }
+  };
+
+  /* ---------- State ---------- */
+  const S = Object.assign({
+    mode: "speakers",
+    committee: "",
+    rosters: {},           // committee -> custom list, overrides the defaults
+    lists: { main: [], crisis: [] },
+    topics: { mod: "", unmod: "", crisis: "", voting: "" },
+    proposer: "", word: "",  // "first" | "last" | ""
+    setSeconds: 30, smooth: false, warn: false,
+    votes: { for: 0, against: 0, abstain: 0, total: 0, hide: false, useEmoji: false, emoji: "🌎", simple: true, super: false },
+    notes: []
+  }, store.get("state", {}));
+  const save = () => store.set("state", S);
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+  const parseTime = str => {
+    str = String(str).trim(); if (!str) return null;
+    if (str.includes(":")) { const [m, s] = str.split(":").map(x => parseInt(x || "0", 10)); return (isNaN(m) || isNaN(s)) ? null : m * 60 + s; }
+    const n = parseInt(str, 10); return isNaN(n) ? null : n;
+  };
+  const rosterFor = name => S.rosters[name] || (() => { const c = THIS_YEAR.find(c => c.name === name); const key = c ? c.from : name; return ROSTER_2022[key] ? [...ROSTER_2022[key]] : []; })();
+
+  let toastT;
+  const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800); };
+
+  /* ---------- Timer (shared by every procedure) ---------- */
+  const T = { remaining: S.setSeconds, running: false, endAt: 0, raf: 0, doneT: 0 };
+  function tick() {
+    if (!T.running) return;
+    T.remaining = Math.max(0, (T.endAt - performance.now()) / 1000);
+    drawTimer();
+    if (T.remaining <= 0) { finish(); return; }
+    T.raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    if (T.running) return;
+    if (T.remaining <= 0) T.remaining = S.setSeconds;
+    clearTimeout(T.doneT);
+    T.running = true; T.endAt = performance.now() + T.remaining * 1000; tick(); drawTimer();
+    requestWake();
+  }
+  function pause() { T.running = false; cancelAnimationFrame(T.raf); drawTimer(); }
+  function toggle() { T.running ? pause() : start(); }
+  function reset() { pause(); clearTimeout(T.doneT); T.remaining = S.setSeconds; drawTimer(true); }
+  function finish() {
+    T.running = false; T.remaining = 0; drawTimer();
+    const c = $("[data-clock]"); if (c) { c.classList.remove("done"); void c.offsetWidth; c.classList.add("done"); }
+    T.doneT = setTimeout(() => { T.remaining = S.setSeconds; drawTimer(true); }, 1600);
+  }
+  function setTime(sec) {
+    if (sec == null || sec <= 0) { toast("Enter a time like 1:30 or 90"); return; }
+    S.setSeconds = sec; save(); reset(); toast("Timer set to " + fmt(sec));
+  }
+  function drawTimer(force) {
+    const clock = $("[data-clock]"); if (!clock) return;
+    const whole = Math.ceil(T.remaining);
+    clock.textContent = fmt(T.remaining);
+    const low = S.warn && whole <= 5 && (T.running || T.remaining === 0);
+    clock.classList.toggle("low", low);
+    const fill = $("[data-fill]");
+    fill.classList.toggle("low", low);
+    // Smooth glides every frame; otherwise the bar steps once a second like the old console.
+    fill.style.width = ((S.smooth ? T.remaining : whole) / S.setSeconds * 100) + "%";
+    const play = $("[data-play]"); if (play) play.textContent = T.running ? "Pause" : (T.remaining < S.setSeconds && T.remaining > 0 ? "Resume" : "Start");
+    $$("[data-presets] .chip").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === S.setSeconds));
+  }
+  let wake = null;
+  async function requestWake() { try { if (!wake && navigator.wakeLock) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } } catch {} }
+
+  function mountTimer(host) {
+    host.appendChild($("#t-timer").content.cloneNode(true));
+    const p = $("[data-presets]", host);
+    PRESETS.forEach(s => { const b = document.createElement("button"); b.className = "chip num"; b.dataset.s = s; b.textContent = s < 60 ? s + "s" : fmt(s).replace(/^0/, ""); b.onclick = () => setTime(s); p.appendChild(b); });
+    $("[data-play]", host).onclick = toggle;
+    $("[data-reset]", host).onclick = reset;
+    $("[data-setform]", host).onsubmit = e => { e.preventDefault(); const i = $("[data-timeinput]", host); setTime(parseTime(i.value)); i.value = ""; };
+    $$("[data-opt]", host).forEach(i => { i.checked = S[i.dataset.opt]; i.onchange = () => { S[i.dataset.opt] = i.checked; save(); drawTimer(true); }; });
+    drawTimer(true);
+  }
+
+  /* ---------- Speakers' lists ---------- */
+  function mountSpeakers(host, key) {
+    host.appendChild($("#t-speakers").content.cloneNode(true));
+    const panel = host.lastElementChild;
+    const listId = "dl-" + key;
+    const dl = document.createElement("datalist"); dl.id = listId; panel.appendChild(dl);
+    const input = $("[data-addinput]", panel); input.setAttribute("list", listId);
+    const fillDL = () => { dl.innerHTML = rosterFor(S.committee).map(n => `<option value="${esc(n)}"></option>`).join(""); };
+    fillDL();
+    const draw = () => {
+      const L = S.lists[key];
+      const cur = $("[data-current]", panel);
+      cur.textContent = L[0] || "No one on the list yet";
+      cur.classList.toggle("empty", !L[0]);
+      $("[data-next]", panel).textContent = L[1] || "—";
+      const q = $("[data-queue]", panel);
+      q.innerHTML = L.length > 2
+        ? L.slice(2).map((n, i) => `<li><span class="n num">${i + 3}</span><span class="name">${esc(n)}</span><button class="rm" data-i="${i + 2}" aria-label="Remove ${esc(n)}"><svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l8 8M14 6l-8 8"/></svg></button></li>`).join("")
+        : `<li class="queue-empty" style="border:0">${L.length ? "Nobody else waiting." : "Add delegations below, or press N to move through the list."}</li>`;
+      $$(".rm", q).forEach(b => b.onclick = () => { L.splice(+b.dataset.i, 1); save(); draw(); });
+      $("[data-count]", panel).textContent = L.length ? L.length + " on the list" : "";
+      $("[data-advance]", panel).disabled = !L.length;
+    };
+    panel._advance = () => { if (!S.lists[key].length) return; S.lists[key].shift(); save(); draw(); reset(); };
+    $("[data-advance]", panel).onclick = panel._advance;
+    $("[data-addform]", panel).onsubmit = e => {
+      e.preventDefault();
+      // Commas add several at once, the way the old console did.
+      const names = input.value.split(",").map(s => s.trim()).filter(Boolean);
+      if (!names.length) return;
+      S.lists[key].push(...names); save(); draw(); input.value = ""; input.focus();
+    };
+    const box = $("[data-editbox]", panel), area = $("[data-editarea]", panel);
+    $("[data-edit]", panel).onclick = () => { area.value = S.lists[key].join("\n"); box.hidden = false; area.focus(); };
+    $("[data-editcancel]", panel).onclick = () => box.hidden = true;
+    $("[data-editsave]", panel).onclick = () => { S.lists[key] = area.value.split(/[\n,]/).map(s => s.trim()).filter(Boolean); save(); box.hidden = true; draw(); toast("Speaking order saved"); };
+    draw();
+    panel._refreshRoster = fillDL;
+    return panel;
+  }
+
+  /* ---------- Views ---------- */
+  const TITLES = { speakers: "Speakers’ list", mod: "Moderated caucus", unmod: "Unmoderated caucus", voting: "Voting procedure", crisis: "Crisis" };
+  const PLACEHOLDERS = { mod: "Topic", unmod: "Topic", crisis: "Crisis update", voting: "Resolution 1.1" };
+  let speakerPanel = null;
+
+  function heading(mode) {
+    const h = document.createElement("div"); h.className = "heading";
+    h.innerHTML = `<h2>${TITLES[mode]}${mode in PLACEHOLDERS ? ":" : ""}</h2>`;
+    if (mode in PLACEHOLDERS) {
+      const t = document.createElement("span"); t.className = "topic"; t.contentEditable = "true"; t.spellcheck = false;
+      t.dataset.placeholder = PLACEHOLDERS[mode]; t.textContent = S.topics[mode] || "";
+      t.oninput = () => { S.topics[mode] = t.textContent; save(); };
+      t.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); t.blur(); } };
+      h.appendChild(t);
+    }
+    return h;
+  }
+
+  function render() {
+    const stage = $("#stage"); stage.innerHTML = ""; speakerPanel = null;
+    $$(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.mode === S.mode));
+    const view = document.createElement("div"); view.className = "view"; stage.appendChild(view);
+    view.appendChild(heading(S.mode));
+    const g = document.createElement("div"); g.className = "grid"; view.appendChild(g);
+
+    if (S.mode === "speakers" || S.mode === "crisis") {
+      g.classList.add("split"); mountTimer(g); speakerPanel = mountSpeakers(g, S.mode === "crisis" ? "crisis" : "main");
+    } else if (S.mode === "mod") {
+      g.classList.add("mod"); mountTimer(g);
+      const p = document.createElement("section"); p.className = "panel tinted proposer";
+      p.innerHTML = `<label class="label" for="proposer">Proposed by</label>
+        <input class="field big" id="proposer" placeholder="Delegation" value="${esc(S.proposer)}">
+        <span class="label">Proposer speaks</span>
+        <div class="word"><button class="chip" data-w="first">First</button><button class="chip" data-w="last">Last</button></div>`;
+      g.appendChild(p);
+      const pr = $("#proposer", p), dl = document.createElement("datalist"); dl.id = "dl-proposer";
+      dl.innerHTML = rosterFor(S.committee).map(n => `<option value="${esc(n)}"></option>`).join(""); p.appendChild(dl); pr.setAttribute("list", "dl-proposer");
+      pr.oninput = () => { S.proposer = pr.value; save(); };
+      const drawWord = () => $$("[data-w]", p).forEach(b => b.setAttribute("aria-pressed", S.word === b.dataset.w));
+      $$("[data-w]", p).forEach(b => b.onclick = () => { S.word = S.word === b.dataset.w ? "" : b.dataset.w; save(); drawWord(); });
+      drawWord();
+    } else if (S.mode === "unmod") {
+      g.classList.add("unmod"); mountTimer(g);
+    } else if (S.mode === "voting") {
+      g.classList.add("split"); mountVoting(g);
+    }
+  }
+
+  /* ---------- Voting ---------- */
+  function mountVoting(g) {
+    const V = S.votes;
+    const left = document.createElement("section"); left.className = "panel";
+    left.innerHTML = `
+      <div class="tally">
+        <button class="vote for" data-v="for"><span class="label">For</span><span class="v" data-c="for">0</span><span class="hint">Click to add a vote</span></button>
+        <button class="vote against" data-v="against"><span class="label">Against</span><span class="v" data-c="against">0</span><span class="hint">Click to add a vote</span></button>
+        <button class="vote abstain" data-v="abstain"><span class="label">Abstain</span><span class="v" data-c="abstain">0</span><span class="hint">Click to add a vote</span></button>
+      </div>
+      <div class="result">
+        <div class="stack" aria-hidden="true"><span class="s-for"></span><span class="s-ab"></span><span class="s-ag"></span></div>
+        <dl class="facts">
+          <div><dt class="label">Voters present</dt><dd data-f="total"></dd></div>
+          <div data-row="simple"><dt class="label">Simple majority</dt><dd data-f="simple"></dd></div>
+          <div data-row="super"><dt class="label">Two-thirds majority</dt><dd data-f="super"></dd></div>
+          <div><dt class="label">Votes cast</dt><dd data-f="cast"></dd></div>
+        </dl>
+        <span class="verdict" data-verdict></span>
+        <div class="row"><button class="btn btn-quiet btn-sm" data-undo>Undo last vote</button><button class="btn btn-quiet btn-sm" data-resetv>Reset votes</button></div>
+      </div>`;
+    const right = document.createElement("section"); right.className = "panel tinted vote-settings";
+    right.innerHTML = `
+      <form class="row" data-totalform><label class="label" for="voters" style="flex-basis:100%">Number of voters</label>
+        <input class="field num" id="voters" inputmode="numeric" placeholder="e.g. 24" value="${V.total || ""}"><button class="btn btn-quiet" type="submit">Set</button></form>
+      <div class="switch-list">
+        <label class="switch"><input type="checkbox" data-o="simple"> Show simple majority (more than half)</label>
+        <label class="switch"><input type="checkbox" data-o="super"> Show two-thirds majority</label>
+        <label class="switch"><input type="checkbox" data-o="hide"> Hide the count from the room</label>
+        <label class="switch"><input type="checkbox" data-o="useEmoji"> Hide with an emoji instead of “?”</label>
+      </div>
+      <form class="row" data-emojiform><label class="label" for="emoji" style="flex-basis:100%">Emoji to hide with</label>
+        <input class="field" id="emoji" value="${esc(V.emoji)}" style="max-width:6rem"><button class="btn btn-quiet btn-sm" type="submit">Use</button></form>`;
+    g.append(left, right);
+
+    const history = [];
+    const needSimple = n => Math.floor(n / 2) + 1;
+    const needSuper = n => Math.ceil(n * 2 / 3);
+    const draw = (bumpKey) => {
+      const mask = V.useEmoji ? V.emoji : "?";
+      ["for", "against", "abstain"].forEach(k => {
+        const el = $(`[data-c="${k}"]`, left); el.textContent = V.hide ? mask : V[k];
+        if (k === bumpKey && !V.hide) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+      });
+      const cast = V.for + V.against + V.abstain;
+      $('[data-f="total"]', left).textContent = V.total || "Not set";
+      $('[data-f="cast"]', left).textContent = V.hide ? mask : cast;
+      $('[data-f="simple"]', left).textContent = V.total ? needSimple(V.total) : "—";
+      $('[data-f="super"]', left).textContent = V.total ? needSuper(V.total) : "—";
+      $('[data-row="simple"]', left).hidden = !V.simple;
+      $('[data-row="super"]', left).hidden = !V.super;
+      const base = Math.max(V.total, cast) || 1;
+      const st = $(".stack", left); st.style.visibility = V.hide ? "hidden" : "visible";
+      $(".s-for", st).style.width = V.for / base * 100 + "%";
+      $(".s-ab", st).style.width = V.abstain / base * 100 + "%";
+      $(".s-ag", st).style.width = V.against / base * 100 + "%";
+      const vd = $("[data-verdict]", left);
+      const need = V.super ? needSuper(V.total) : needSimple(V.total);
+      vd.className = "verdict";
+      if (V.hide || !V.total || !(V.simple || V.super)) { vd.hidden = true; }
+      else {
+        vd.hidden = false;
+        if (V.for >= need) { vd.classList.add("pass"); vd.textContent = `Passes: ${V.for} for, ${need} needed`; }
+        else if (V.total - V.against < need) { vd.classList.add("fail"); vd.textContent = `Fails: ${need} needed, ${V.for} for`; }
+        else vd.textContent = `${need - V.for} more “for” needed`;
+      }
+      $$("[data-o]", right).forEach(i => i.checked = V[i.dataset.o]);
+    };
+    $$("[data-v]", left).forEach(b => b.onclick = () => { V[b.dataset.v]++; history.push(b.dataset.v); save(); draw(b.dataset.v); });
+    $("[data-undo]", left).onclick = () => { const k = history.pop(); if (k && V[k] > 0) { V[k]--; save(); draw(); } };
+    $("[data-resetv]", left).onclick = () => { V.for = V.against = V.abstain = 0; history.length = 0; save(); draw(); toast("Votes reset"); };
+    $("[data-totalform]", right).onsubmit = e => { e.preventDefault(); const n = parseInt($("#voters").value, 10); V.total = isNaN(n) || n < 0 ? 0 : n; save(); draw(); };
+    $("[data-emojiform]", right).onsubmit = e => { e.preventDefault(); const v = $("#emoji").value.trim(); if (v) { V.emoji = v; save(); draw(); toast("Hiding with " + v); } };
+    $$("[data-o]", right).forEach(i => i.onchange = () => { V[i.dataset.o] = i.checked; save(); draw(); });
+    draw();
+  }
+
+  /* ---------- Mode switching ---------- */
+  function setMode(m) { if (m === S.mode) return; S.mode = m; save(); render(); }
+  $$(".tab").forEach(t => t.onclick = () => setMode(t.dataset.mode));
+
+  /* ---------- Drawers ---------- */
+  let openDrawer = null;
+  function showDrawer(id) {
+    closeDrawer();
+    openDrawer = $(id); openDrawer.classList.add("open"); openDrawer.setAttribute("aria-hidden", "false");
+    $("#scrim").classList.add("open");
+  }
+  function closeDrawer() {
+    if (!openDrawer) return;
+    openDrawer.classList.remove("open"); openDrawer.setAttribute("aria-hidden", "true"); openDrawer = null;
+    $("#scrim").classList.remove("open");
+  }
+  $("#scrim").onclick = closeDrawer;
+  $$("[data-close]").forEach(b => b.onclick = closeDrawer);
+
+  /* Committee */
+  function drawPicker() {
+    const card = (name, sub) => `<button class="pick" data-name="${esc(name)}" aria-current="${name === S.committee}"><b>${esc(name)}</b>${sub ? `<small>${sub}</small>` : ""}</button>`;
+    $("#picker-now").innerHTML = THIS_YEAR.map(c => card(c.name, "")).join("");
+    $("#picker-past").innerHTML = PAST.map(k => card(k, "")).join("");
+    $$(".pick").forEach(b => b.onclick = () => chooseCommittee(b.dataset.name));
+  }
+  function chooseCommittee(name) {
+    S.committee = name; save();
+    $("#committee-name").textContent = name;
+    drawPicker(); render(); toast(name + " selected");
+  }
+  $("#committee-name").onclick = () => { drawPicker(); showDrawer("#drawer-committee"); };
+  $("#custom-committee").onsubmit = e => { e.preventDefault(); const v = $("#custom-committee-input").value.trim(); if (v) { chooseCommittee(v); $("#custom-committee-input").value = ""; } };
+
+  /* Notes */
+  function drawNotes() {
+    const list = $("#notes-list");
+    list.innerHTML = S.notes.length ? "" : `<p class="help">No notes yet.</p>`;
+    S.notes.forEach((n, i) => {
+      const d = document.createElement("div"); d.className = "note" + (n.type === "reminder" ? " reminder" : "");
+      d.innerHTML = (n.type === "reminder" ? `<span class="label tag">Reminder · click to copy</span>` : "") +
+        `<div contenteditable="${n.type === "note"}" spellcheck="false"></div><button class="x" aria-label="Delete"><svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>`;
+      const body = d.querySelector("[contenteditable]"); body.textContent = n.text;
+      body.oninput = () => { n.text = body.textContent; save(); };
+      d.querySelector(".x").onclick = e => { e.stopPropagation(); S.notes.splice(i, 1); save(); drawNotes(); };
+      if (n.type === "reminder") d.onclick = () => copy(n.text);
+      list.appendChild(d);
+    });
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); toast("Copied"); }
+    catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); toast("Copied"); } catch { toast("Select the text to copy it"); } t.remove(); }
+  }
+  $("#add-note").onclick = () => { S.notes.unshift({ type: "note", text: "" }); save(); drawNotes(); const b = $("#notes-list [contenteditable=true]"); if (b) b.focus(); };
+  $("#add-reminder").onclick = () => {
+    const box = document.createElement("form"); box.className = "row"; box.innerHTML = `<input class="field" placeholder="What to remember" id="reminder-input"><button class="btn btn-sm" type="submit">Save</button>`;
+    const list = $("#notes-list"); list.prepend(box); $("#reminder-input").focus();
+    box.onsubmit = e => { e.preventDefault(); const v = $("#reminder-input").value.trim(); if (v) { S.notes.unshift({ type: "reminder", text: v }); save(); } drawNotes(); };
+  };
+  let clearArmed = false;
+  $("#clear-notes").onclick = e => {
+    if (!S.notes.length) return;
+    if (!clearArmed) { clearArmed = true; e.target.textContent = "Click again to clear"; setTimeout(() => { clearArmed = false; e.target.textContent = "Clear all"; }, 2500); return; }
+    S.notes = []; save(); drawNotes(); clearArmed = false; e.target.textContent = "Clear all";
+  };
+  $("#open-notes").onclick = () => { drawNotes(); showDrawer("#drawer-notes"); };
+
+  /* Big display */
+  function showBillboard(text) {
+    $("#billboard-text").textContent = text; closeDrawer();
+    const b = $("#billboard"); b.classList.add("open"); b.setAttribute("aria-hidden", "false");
+  }
+  function hideBillboard() { const b = $("#billboard"); b.classList.remove("open"); b.setAttribute("aria-hidden", "true"); }
+  $("#billboard-form").onsubmit = e => { e.preventDefault(); const v = $("#billboard-input").value.trim(); if (v) showBillboard(v); };
+  $("#billboard-close").onclick = hideBillboard;
+
+  /* Full screen */
+  $("#fullscreen").onclick = async () => {
+    try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); }
+    catch { toast("Full screen isn’t available here. Try F11."); }
+  };
+
+  /* Keyboard */
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { hideBillboard(); closeDrawer(); return; }
+    const typing = e.target.closest("input, textarea, [contenteditable=true]");
+    if (typing || e.metaKey || e.ctrlKey || e.altKey || !$("#gate").hidden) return;
+    if ($("#billboard").classList.contains("open") || openDrawer) return;
+    if (e.code === "Space") { e.preventDefault(); if ($("[data-play]")) toggle(); }
+    else if (e.key === "r" || e.key === "R") reset();
+    else if ((e.key === "n" || e.key === "N") && speakerPanel) speakerPanel._advance();
+    else if (e.key === "f" || e.key === "F") $("#fullscreen").click();
+    else if (e.key === "b" || e.key === "B") $("#open-notes").click();
+    else if (/^[1-5]$/.test(e.key)) setMode(["speakers", "mod", "unmod", "voting", "crisis"][+e.key - 1]);
+  });
+
+  /* ---------- Gate ---------- */
+  async function sha256(s) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  function unlock() {
+    $("#gate").hidden = true;
+    try { sessionStorage.setItem("metmunc-console:unlocked", "1"); } catch {}
+    if (S.committee) $("#committee-name").textContent = S.committee;
+    render();
+    if (!S.committee) { drawPicker(); showDrawer("#drawer-committee"); }
+  }
+  $("#gate-form").onsubmit = async e => {
+    e.preventDefault();
+    const v = $("#gate-input").value;
+    let ok = false;
+    try { ok = (await sha256(v)) === PASS_HASH; } catch { ok = v === atob("bXVuMTIzNA=="); }
+    if (ok) unlock();
+    else {
+      $("#gate-error").textContent = "That password didn’t work. Check with the Secretariat.";
+      const c = $(".gate-card"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+      $("#gate-input").select();
+    }
+  };
+  let wasUnlocked = false; try { wasUnlocked = sessionStorage.getItem("metmunc-console:unlocked") === "1"; } catch {}
+  if (wasUnlocked) unlock(); else render();
+})();
+</script>
+
+</body>
+</html>
